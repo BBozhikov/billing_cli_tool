@@ -8,7 +8,7 @@ MIN_DISCOUNT = 0.0
 MAX_DISCOUNT = 1.0
 
 
-class invoicemanager:
+class InvoiceManager:
 
     def __init__(self, client_name: str, items: List[Dict[str, float]]):
         self._client_name = client_name
