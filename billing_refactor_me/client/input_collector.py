@@ -13,23 +13,33 @@ class InputCollector:
     """
 
     @staticmethod
-    def collect():
+    def collect_client_name():
         name = input("Enter client name: ").strip()
         return name or "Unknown"
 
     @staticmethod
-    def collect_items() -> List[Dict[str, float]]:
+    def collect_items_count():
+        count = 0
         try:
             count = int(input("Enter number of items: "))
+            return count
         except ValueError:
             print(WARN_INVALID_COUNT)
-            return []
+            return 0
+
+    @staticmethod
+    def collect_items() -> List[Dict[str, float]]:
+        count = InputCollector.collect_items_count()
 
         items = []
         for i in range(count):
+            temp_dict = {"description":"","price":0.00}
             try:
+                description = input(f"Enter description for item #{i + 1}: ")
+                temp_dict["description"] = description
                 price = float(input(f"Enter price for item #{i + 1}: "))
-                items.append({"price": price})
+                temp_dict["price"] = price
+                items.append(temp_dict)
             except ValueError:
                 print(WARN_INVALID_PRICE)
 
