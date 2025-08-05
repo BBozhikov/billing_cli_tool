@@ -1,5 +1,7 @@
 
 from typing import List, Dict
+from billing_refactor_me.client.client_info import Client
+
 
 # Constants
 WARN_INVALID_COUNT = "[WARN] Invalid count. Defaulting to 0."
@@ -14,36 +16,66 @@ class InputCollector:
 
     @staticmethod
     def collect_client_name():
-        name = input("Enter client name: ").strip()
-        return name or "Unknown"
+
+        client_name = input("Enter client name: ").strip()
+        return client_name or "Unknown"
+
+    @staticmethod
+    def collect_client_type():
+
+        client_type = input("Enter client type: ").strip()
+        return client_type or "DEFAULT"
+
+    @staticmethod
+    def get_client_info():
+        client_name = InputCollector.collect_client_name()
+        client_type = InputCollector.collect_client_type()
+        client = Client(client_name, client_type)
+        return client
 
     @staticmethod
     def collect_items_count():
-        count = 0
+        item_count = 0
         try:
-            count = int(input("Enter number of items: "))
-            return count
+            item_count = int(input("Enter number of items: "))
+            return item_count
         except ValueError:
             print(WARN_INVALID_COUNT)
             return 0
 
     @staticmethod
-    def collect_items() -> List[Dict[str, float]]:
-        count = InputCollector.collect_items_count()
+    def collect_item_description(item_number):
+        description = input(f"Enter description for item #{item_number}: ")
+        return description
 
-        items = []
-        for i in range(count):
-            temp_dict = {"description":"","price":0.00}
-            try:
-                description = input(f"Enter description for item #{i + 1}: ")
-                temp_dict["description"] = description
-                price = float(input(f"Enter price for item #{i + 1}: "))
-                temp_dict["price"] = price
-                items.append(temp_dict)
-            except ValueError:
-                print(WARN_INVALID_PRICE)
+    @staticmethod
+    def collect_item_price(item_number: int):
+        price = 0
+        try:
+            price = float(input(f"Enter price for item #{item_number}: "))
+        except ValueError:
+            print(WARN_INVALID_PRICE)
+        return price
 
-        return items
+    @staticmethod
+    def get_item_info(item_index):
+        item = {"description":"","price":0.00}
+        description = InputCollector.collect_item_description(item_index + 1)
+        item["description"] = description
+        price = InputCollector.collect_item_price(item_index + 1)
+        item["price"] = price
+        return item
+
+    @staticmethod
+    def get_items() -> List[Dict[str, float]]:
+        item_count = InputCollector.collect_items_count()
+
+        item_list = []
+        for item_index in range(item_count):
+            temp_item = InputCollector.get_item_info(item_index)
+            item_list.append(temp_item)
+
+        return item_list
 
     @staticmethod
     def collect_discount():
