@@ -2,35 +2,50 @@
 
 
 from typing import List, Dict
+from billing_refactor_me.client.client import Client
+from billing_refactor_me.billing.finalizer import InvoiceFinalizer
+from billing_refactor_me.billing.totals import TotalsCalculator
+from billing_refactor_me.billing.discount_service import DiscountService
 
-# Constants
-MIN_DISCOUNT = 0.0
-MAX_DISCOUNT = 1.0
+DEFAULT_DISCOUNT: float = 0.05
 
 
-class InvoiceManager:
+class InvoiceManager(InvoiceFinalizer):
 
-    def __init__(self, client_name: str, items: List[Dict[str, float]]):
-        self._client_name = client_name
+
+    def __init__(self, client: Client, items: List[Dict[str, float]], tax_rate: float = 0.2):
+        self._client = client
         self._items = items
-        self._discount = 0.0
+        super().__init__()
+        self._total_calc = TotalsCalculator(tax_rate)
+        self.discount_service = DiscountService(DEFAULT_DISCOUNT)
+        self._discount = DEFAULT_DISCOUNT
 
     @property
     def items(self) -> List[Dict[str, float]]:
         return self._items.copy()
+    
+    @property
+    def discount(self):
+        return self._discount
+    
+    @discount.setter
+    def discount(self, value):
+        self._discount = value
 
     def calculate_total(self):
-        subtotal = sum(item.get('price', 0.0) for item in self._items)
-        return subtotal * (1 - self._discount)
+        subtotal = self._total_calc.calculate_gross_total(self.items)
+        subtotal_after_discount = subtotal * (1 - self.discount)
+        return self._total_calc.calculate_net_total(subtotal_after_discount)
 
-    def apply_discount(self, discount) -> None:
-        if not MIN_DISCOUNT <= discount <= MAX_DISCOUNT:
-            raise ValueError("Discount must be between 0.0 and 1.0")
-        self._discount = discount
+    def apply_discount(self) -> None:
+        new_discount = self.discount_service.get_discount(self._client.client_type)
+
+        self._discount = new_discount
 
     def generate_invoice_summary(self):
         summary = [
-            f"Client: {self._client_name}",
+            f"Client: {self._client.name}",
             f"Items: {self._items}",
             f"Discount: {self._discount * 100:.0f}%",
             f"Total after discount: {self.calculate_total():.2f}"

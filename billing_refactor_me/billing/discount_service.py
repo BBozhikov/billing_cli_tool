@@ -3,12 +3,13 @@ from typing import Dict
 
 class DiscountService:
 
-    def __init__(self, default_discount: float = 0.05):
+    def __init__(self, default_discount: float):
         self._initial_default = default_discount
         self._default_discount = default_discount
         self._client_discounts: Dict[str, float] = {
             "VIP": 0.2,
-            "LOYAL": 0.1
+            "LOYAL": 0.1,
+            "DEFAULT": default_discount
         }
 
     def get_discount(self, client_type) -> float:
