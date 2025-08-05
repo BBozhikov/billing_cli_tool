@@ -2,7 +2,7 @@
 
 
 from typing import List, Dict
-from billing_refactor_me.client.client import Client
+from billing_refactor_me.client.client_info import Client
 from billing_refactor_me.billing.finalizer import InvoiceFinalizer
 from billing_refactor_me.billing.totals import TotalsCalculator
 from billing_refactor_me.billing.discount_service import DiscountService
