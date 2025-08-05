@@ -56,5 +56,5 @@ def write_invoice_report(
                 f"{total_after_discount:.2f}"
             ])
 
-    except Exception as e:
+    except FileNotFoundError as e:
         print(f"[ERROR] Failed to write report: {e}")
