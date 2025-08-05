@@ -19,7 +19,7 @@ class InvoiceManager(InvoiceFinalizer):
     """
 
 
-    discount_service = DiscountService(DEFAULT_DISCOUNT)
+    discount_service = DiscountService(DEFAULT_DISCOUNT) # shared across all instances - singleton
 
 
     def __init__(self, client: Client, items: List[Dict[str, float]], tax_rate: float = 0.2):
