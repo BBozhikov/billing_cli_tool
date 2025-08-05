@@ -5,14 +5,12 @@ from typing import List, Dict
 # Constants
 VALID_STATUS = "VALID"
 CANCELLED_STATUS = "CANCELLED"
-DEFAULT_TOTAL = 0.0
 
 
 class InvoiceFinalizer:
 
 
-    def __init__(self, items: List[Dict[str, float]]):
-        self._items = items
+    def __init__(self):
         self._status = VALID_STATUS
 
     @property
