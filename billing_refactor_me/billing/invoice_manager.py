@@ -13,12 +13,14 @@ DEFAULT_DISCOUNT: float = 0.05
 class InvoiceManager(InvoiceFinalizer):
 
 
+    discount_service = DiscountService(DEFAULT_DISCOUNT)
+
+
     def __init__(self, client: Client, items: List[Dict[str, float]], tax_rate: float = 0.2):
         self._client = client
         self._items = items
         super().__init__()
         self._total_calc = TotalsCalculator(tax_rate)
-        self.discount_service = DiscountService(DEFAULT_DISCOUNT)
         self._discount = DEFAULT_DISCOUNT
 
     @property
