@@ -7,19 +7,19 @@ ZERO: Final[float] = 0.0
 
 class PaymentHandler:
 
-    def __init__(self, total_due):
-        if total_due < ZERO:
+    def __init__(self, amount_needed):
+        if amount_needed < ZERO:
             raise ValueError("Total due must be non-negative.")
-        self._total_due = total_due
+        self._amount_needed = amount_needed
         self._amount_paid = ZERO
 
-    def pay(self, amount) -> str:
+    def make_payment(self, amount) -> str:
         if amount <= ZERO:
             raise ValueError("Payment amount must be positive.")
 
         self._amount_paid += amount
 
-        if self._amount_paid >= self._total_due:
+        if self._amount_paid >= self._amount_needed:
             return "Payment completed"
         return "Partial payment received"
 
@@ -32,4 +32,4 @@ class PaymentHandler:
 
     @property
     def remaining_balance(self) -> float:
-        return max(self._total_due - self._amount_paid, ZERO)
+        return max(self._amount_needed - self._amount_paid, ZERO)
