@@ -23,9 +23,6 @@ class InvoiceFinalizer:
     def status(self, value):
         self._status = value
 
-    def calculate_total(self) -> float:
-        return sum(item.get("amount", DEFAULT_TOTAL) for item in self._items)
-
     def cancel_invoice(self):
         self.status = CANCELLED_STATUS
 

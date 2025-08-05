@@ -11,7 +11,7 @@ class DiscountService:
             "LOYAL": 0.1
         }
 
-    def get_discount(self, client_type):
+    def get_discount(self, client_type) -> float:
         return self._client_discounts.get(client_type, self._default_discount)
 
     def add_discount(self, client_type: str, discount: float) -> None:
