@@ -1,18 +1,50 @@
+"""
+This script serves as the main entry point for the billing system.
+It collects client and item information, generates an invoice with
+discounts, processes payment, and writes an invoice report.
+
+
+Entry Point:
+    Executed when run as a standalone script.
+"""
 from billing_refactor_me.billing.invoice_manager import InvoiceManager
 from billing_refactor_me.billing.payment_handler import PaymentHandler
 from billing_refactor_me.client.input_collector import InputCollector
 from billing_refactor_me.client.report_writer import write_invoice_report
 
 
-class BillingClientApp:
+class BillingAppError(Exception):
+    "Exception for billing client app"
 
+
+class BillingClientApp: # pylint: disable=too-few-public-methods
+    """
+    Main billing application class that coordinates the entire workflow.
+
+    It handles:
+    - Collecting client and item input
+    - Generating an invoice
+    - Applying discounts
+    - Processing payment
+    - Writing the invoice report
+    """
     def __init__(self) -> None:
         self.client_info = InputCollector.get_client_info()
         self.invoice_items = InputCollector.get_items()
 
     def run(self) -> None:
         """
-        Executes everything.
+        Executes the billing process end-to-end.
+
+        Workflow:
+        - Initializes an invoice
+        - Applies discount
+        - Displays invoice summary
+        - Calculates and prints total price
+        - Processes payment
+        - Writes invoice report to file
+
+        Handles any exceptions that may occur during the process.
         """
         try:
             invoice = InvoiceManager(self.client_info, self.invoice_items)
@@ -36,7 +68,7 @@ class BillingClientApp:
 
             print("[INFO] Payment successful.")
 
-        except Exception as error:
+        except BillingAppError as error:
             print(f"[ERROR] {error}")
 
 
