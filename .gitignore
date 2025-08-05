@@ -145,6 +145,7 @@ ropeproject
 
 # mkdocs documentation
 /site
+report/
 
 # mypy
 mypy_cache/
