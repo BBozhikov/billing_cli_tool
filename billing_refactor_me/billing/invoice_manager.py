@@ -1,5 +1,7 @@
-
-
+"""
+Module for managing invoice operations such as applying discounts,
+calculating totals, and generating invoice summaries.
+"""
 
 from typing import List, Dict
 from billing_refactor_me.client.client_info import Client
@@ -11,12 +13,25 @@ DEFAULT_DISCOUNT: float = 0.05
 
 
 class InvoiceManager(InvoiceFinalizer):
+    """
+    Handles the lifecycle of an invoice, including client details,
+    item list, discount application, total calculation, and summary generation.
+    """
 
 
     discount_service = DiscountService(DEFAULT_DISCOUNT)
 
 
     def __init__(self, client: Client, items: List[Dict[str, float]], tax_rate: float = 0.2):
+        """
+        Initializes the InvoiceManager with client info, item list, and tax rate.
+
+        Args:
+            client (Client): The client for whom the invoice is generated.
+            items (List[Dict[str, float]]): A list of items with their prices.
+            tax_rate (float, optional): The tax rate to apply. Defaults to 0.2.
+        """
+
         self._client = client
         self._items = items
         super().__init__()
@@ -25,34 +40,65 @@ class InvoiceManager(InvoiceFinalizer):
 
     @property
     def items(self) -> List[Dict[str, float]]:
+        """
+        Returns a copy of the invoice items.
+
+        Returns:
+            List[Dict[str, float]]: A list of item-price dictionaries.
+        """
         return self._items.copy()
-    
+
     @property
     def discount(self):
+        """
+        Gets the currently applied discount rate.
+
+        Returns:
+            float: The discount as a float between 0.0 and 1.0.
+        """
         return self._discount
-    
+
     @discount.setter
     def discount(self, value):
+        """
+        Sets a new discount rate.
+
+        Args:
+            value (float): Discount rate between 0.0 and 1.0.
+        """
         self._discount = value
 
     def calculate_total(self):
+        """
+        Calculates the total amount after applying discount and tax.
+
+        Returns:
+            float: The final invoice total.
+        """
         subtotal = self._total_calc.calculate_gross_total(self.items)
         subtotal_after_discount = subtotal * (1 - self.discount)
         return self._total_calc.calculate_net_total(subtotal_after_discount)
 
     def apply_discount(self) -> None:
+        """
+        Applies a discount based on the client's type using DiscountService.
+        """
         new_discount = self.discount_service.get_discount(self._client.client_type)
 
         self._discount = new_discount
 
-    def generate_invoice_summary(self):
+    def generate_invoice_summary(self) -> str:
+        """
+        Generates a string summary of the invoice including client name,
+        items, applied discount, and final total.
+
+        Returns:
+            List: A formatted invoice summary on multiple lines.
+        """
         summary = [
             f"Client: {self._client.name}",
             f"Items: {self._items}",
             f"Discount: {self._discount * 100:.0f}%",
-            f"Total after discount: {self.calculate_total():.2f}"
+            f"Total after discount: {self.calculate_total():.2f} without taxes"
         ]
         return "\n".join(summary)
-
-
-
