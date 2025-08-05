@@ -1,5 +1,5 @@
 from billing_refactor_me.billing.invoice_manager import InvoiceManager
-from  billing_refactor_me.billing.payment_handler import PaymentHandler
+from billing_refactor_me.billing.payment_handler import PaymentHandler
 from billing_refactor_me.client.input_collector import InputCollector
 from billing_refactor_me.client.report_writer import write_invoice_report
 
@@ -15,8 +15,8 @@ class BillingClientApp:
         Executes everything.
         """
         try:
-            invoice = InvoiceManager(self.client_info.name, self.invoice_items)
-            invoice.apply_discount(0.1)
+            invoice = InvoiceManager(self.client_info, self.invoice_items)
+            invoice.apply_discount()
 
             summary = invoice.generate_invoice_summary()
             print(summary)
