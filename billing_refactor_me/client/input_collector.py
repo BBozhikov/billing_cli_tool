@@ -1,7 +1,9 @@
 
-from typing import List, Dict
+from typing import List, Dict, Final
 from billing_refactor_me.client.client_info import Client
 
+# Constants
+ZERO: Final[float] = 0.0
 
 # Constants
 WARN_INVALID_COUNT = "[WARN] Invalid count. Defaulting to 0."
@@ -38,27 +40,26 @@ class InputCollector:
         item_count = 0
         try:
             item_count = int(input("Enter number of items: "))
-            return item_count
+            if item_count < ZERO:
+                print(WARN_INVALID_COUNT)
+                item_count = 0
         except ValueError:
             print(WARN_INVALID_COUNT)
-            return 0
+            item_count = 0
+        return item_count
 
     @staticmethod
-    def collect_item_description(item_number):
+    def collect_item_description(item_number: int):
         description = input(f"Enter description for item #{item_number}: ")
         return description
 
     @staticmethod
     def collect_item_price(item_number: int):
-        price = 0
-        try:
-            price = float(input(f"Enter price for item #{item_number}: "))
-        except ValueError:
-            print(WARN_INVALID_PRICE)
+        price = float(input(f"Enter price for item #{item_number}: "))
         return price
 
     @staticmethod
-    def get_item_info(item_index):
+    def get_item_info(item_index: int):
         item = {"description":"","price":0.00}
         description = InputCollector.collect_item_description(item_index + 1)
         item["description"] = description
@@ -67,12 +68,22 @@ class InputCollector:
         return item
 
     @staticmethod
+    def is_item_price_valid(item_price: int):
+        is_price_valid =True
+        if item_price < ZERO or not isinstance(item_price, float):
+            print(WARN_INVALID_PRICE)
+            is_price_valid = False
+        return is_price_valid
+
+    @staticmethod
     def get_items() -> List[Dict[str, float]]:
         item_count = InputCollector.collect_items_count()
 
         item_list = []
         for item_index in range(item_count):
             temp_item = InputCollector.get_item_info(item_index)
+            if not InputCollector.is_item_price_valid(temp_item["price"]):
+                continue
             item_list.append(temp_item)
 
         return item_list
