@@ -28,6 +28,7 @@ class InvoiceManager:
         summary = [
             f"Client: {self._client_name}",
             f"Items: {self._items}",
+            f"Discount: {self._discount * 100:.0f}%",
             f"Total after discount: {self.calculate_total():.2f}"
         ]
         return "\n".join(summary)
