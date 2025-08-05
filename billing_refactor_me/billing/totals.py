@@ -5,7 +5,7 @@
 
 class TotalsCalculator:
 
-    def __init__(self, tax_rate: float = 0.2):
+    def __init__(self, tax_rate):
         if not 0.0 <= tax_rate <= 1.0:
             raise ValueError("Tax rate must be between 0.0 and 1.0.")
         self._tax_rate = tax_rate
