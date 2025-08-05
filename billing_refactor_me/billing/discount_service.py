@@ -1,9 +1,17 @@
-from typing import Dict
+from typing import Dict, Self
 
 
 class DiscountService:
 
-    def __init__(self, default_discount: float):
+    _instance = None
+
+    def __new__(cls, default_discount) -> Self:
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance._init_instance(default_discount)
+        return cls._instance
+
+    def _init_instance(self, default_discount: float):
         self._initial_default = default_discount
         self._default_discount = default_discount
         self._client_discounts: Dict[str, float] = {
