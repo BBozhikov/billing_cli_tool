@@ -13,11 +13,7 @@ class TotalsCalculator:
     def calculate_gross_total(self, items):
         gross_total = 0.0
 
-        for _, i in items:
-            if i < 0:
-                raise ValueError("Item price cannot be negative.")
-            gross_total += i
-        
+        gross_total = sum(item.get('price', 0.0) for item in items)
         return gross_total
     
     def calculate_net_total(self, gross_total):
