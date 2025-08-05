@@ -15,6 +15,10 @@ class InvoiceManager:
         self._items = items
         self._discount = 0.0
 
+    @property
+    def items(self) -> List[Dict[str, float]]:
+        return self._items.copy()
+
     def calculate_total(self):
         subtotal = sum(item.get('price', 0.0) for item in self._items)
         return subtotal * (1 - self._discount)
