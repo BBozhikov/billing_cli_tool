@@ -39,6 +39,8 @@ class TotalsCalculator:
         gross_total = 0.0
 
         item_prices: list[float] = [cast(float, item["price"]) for item in items]
+        # the casting is made because python considers that the value comming out of
+        # the dict might be a str
 
         gross_total = sum(item_prices)
         return gross_total
