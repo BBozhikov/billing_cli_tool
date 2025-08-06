@@ -18,7 +18,7 @@ class DiscountService:
     """
     _instance = None
 
-    def __new__(cls, default_discount) -> Self:
+    def __new__(cls, default_discount: float = 0.05) -> Self:
         """
         Creates or returns the singleton instance of DiscountService.
 
@@ -50,12 +50,13 @@ class DiscountService:
             "DEFAULT": default_discount
         }
 
-    def get_discount(self, client_type) -> float:
+    def get_discount(self, client_type: str = "DEFAULT") -> float:
         """
         Retrieves the discount rate for a given client type.
 
         Args:
-            client_type (str): The type/category of the client [VIP, LOYAL and so on].
+            client_type (str): The type/category of the client [VIP, LOYAL and so on] usually 
+            passed from the client instance.
 
         Returns:
             float: The discount rate for the client.
@@ -83,3 +84,8 @@ class DiscountService:
         """
         self._client_discounts.clear()
         self._default_discount = self._initial_default # pylint: disable=attribute-defined-outside-init
+
+    @classmethod
+    def _reset_singleton(cls):
+        """Reset the singleton instance (for testing purposes only)."""
+        cls._instance = None
