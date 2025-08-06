@@ -2,6 +2,7 @@
 TotalsCalculator module to compute gross and net totals with tax handling.
 """
 from typing import List, Dict
+from typing import cast
 
 
 class TotalsCalculator:
@@ -24,7 +25,7 @@ class TotalsCalculator:
             raise ValueError("Tax rate must be between 0.0 and 1.0.")
         self._tax_rate = tax_rate
 
-    def calculate_gross_total(self, items: List[Dict[str, float]]) -> float:
+    def calculate_gross_total(self, items: List[Dict[str, str | float]]) -> float:
         """
         Calculate the gross total by summing item prices.
 
@@ -37,7 +38,9 @@ class TotalsCalculator:
 
         gross_total = 0.0
 
-        gross_total = sum(item.get('price', 0.0) for item in items)
+        item_prices: list[float] = [cast(float, item["price"]) for item in items]
+
+        gross_total = sum(item_prices)
         return gross_total
 
     def calculate_net_total(self, gross_total: float) -> float:

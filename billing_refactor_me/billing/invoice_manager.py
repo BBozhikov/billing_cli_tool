@@ -22,7 +22,7 @@ class InvoiceManager(InvoiceFinalizer):
     discount_service = DiscountService(DEFAULT_DISCOUNT) # shared across all instances - singleton
 
 
-    def __init__(self, client: Client, items: List[Dict[str, float]], tax_rate: float = 0.2):
+    def __init__(self, client: Client, items: List[Dict[str, str | float]], tax_rate: float = 0.2):
         """
         Initializes the InvoiceManager with client info, item list, and tax rate.
 
@@ -39,7 +39,7 @@ class InvoiceManager(InvoiceFinalizer):
         self._discount = DEFAULT_DISCOUNT
 
     @property
-    def items(self) -> List[Dict[str, float]]:
+    def items(self) -> List[Dict[str, str | float]]:
         """
         Returns a copy of the invoice items.
 
