@@ -68,7 +68,7 @@ class InvoiceManager(InvoiceFinalizer):
         """
         self._discount = value
 
-    def calculate_total(self):
+    def calculate_total(self) -> float:
         """
         Calculates the total amount after applying discount and tax.
 
