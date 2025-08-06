@@ -1,0 +1,71 @@
+import unittest
+from billing_refactor_me.billing.discount_service import DiscountService
+
+class TestDiscountService(unittest.TestCase):
+
+    def setUp(self):
+        DiscountService._reset_singleton()
+        self.service1 = DiscountService()
+
+    def test_singleton(self):
+        service2 = DiscountService()
+
+        self.assertIs(self.service1, service2)
+
+    def test_init_instance_for_correct_initialization_with_deafaults(self):
+        expected = {            
+            "VIP": 0.2,
+            "LOYAL": 0.1,
+            "DEFAULT": 0.05
+        }
+        real = self.service1._client_discounts
+
+        self.assertEqual(expected, real)
+
+    def test_get_discount_for_loyal(self):
+        expected = 0.1
+        real = self.service1.get_discount("LOYAL")
+
+        self.assertEqual(expected, real)
+
+    def test_get_discount_for_default(self):
+        expected = 0.05
+        real = self.service1.get_discount()
+
+        self.assertEqual(expected, real)
+
+    def test_add_discount_in_correct_range(self):
+        self.service1.add_discount("LOCAL", 0.5)
+        self.assertIn('LOCAL', self.service1._client_discounts)
+
+    def test_add_discount_wrong_range(self):
+
+        with self.assertRaises(ValueError):
+            self.service1.add_discount("LOCAL", 2)
+    
+    def test_add_discount_by_chabging_value_of_already_created_key(self):
+        expected = 0.3
+        self.service1.add_discount("VIP", 0.3)
+        real = self.service1.get_discount("VIP")
+
+        self.assertEqual(expected, real)
+
+    def test_reset_discounts(self):
+        initial_state = self.service1._client_discounts
+        self.service1.add_discount("LOCAL", 0.5)
+        self.service1.add_discount("VIP", 0.3)
+
+        self.service1.reset_discounts()
+        final_state = self.service1._client_discounts
+
+        self.assertEqual(initial_state, final_state)
+
+    def test_reset_singleton_creates_new_instance(self):
+
+        self.service1.add_discount("LOCAL", 0.5)
+
+        DiscountService._reset_singleton()
+
+        new_service = DiscountService()
+
+        self.assertNotIn("LOCAL", new_service._client_discounts)
