@@ -74,10 +74,10 @@ class InputCollector:
         return item
 
     @staticmethod
-    def is_item_price_valid(item_price: int):
+    def is_item_price_valid(item_price: float):
         """Checks if the given price is a valid float ≥ 0."""
         is_price_valid =True
-        if item_price < ZERO or not isinstance(item_price, float):
+        if not isinstance(item_price, float) or item_price < ZERO:
             print(WARN_INVALID_PRICE)
             is_price_valid = False
         return is_price_valid
