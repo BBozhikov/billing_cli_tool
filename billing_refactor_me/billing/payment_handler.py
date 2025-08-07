@@ -14,7 +14,7 @@ class PaymentHandler:
     """
 
 
-    def __init__(self, amount_needed):
+    def __init__(self, amount_needed: float):
         """
         Initialize with the total amount due.
 
