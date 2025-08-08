@@ -126,7 +126,7 @@ class TestInputCollectorItems(unittest.TestCase):
     @patch('builtins.print') #CHECK FOR BETTER WAY TO STOP PRINT MSG
     def test_is_item_price_valid_wrong_type(self, _):
 
-        result = InputCollector.is_item_price_valid("ABC")
+        result = InputCollector.is_item_price_valid("ABC") # type: ignore
         self.assertFalse(result)
 
     @patch('builtins.print') #CHECK FOR BETTER WAY TO STOP PRINT MSG
