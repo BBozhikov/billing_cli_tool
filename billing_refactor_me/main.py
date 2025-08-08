@@ -47,26 +47,41 @@ class BillingClientApp: # pylint: disable=too-few-public-methods
         Handles any exceptions that may occur during the process.
         """
         try:
-            invoice = InvoiceManager(self.client_info, self.invoice_items)
+
+            if not self.invoice_items:
+                print("[INFO] Exiting the store with empty cart")
+                return
+
+            invoice = InvoiceManager(self.client_info, self.invoice_items) # type: ignore
             invoice.apply_discount()
 
             summary = invoice.generate_invoice_summary()
             print(summary)
 
             total_price = invoice.calculate_total()
+
+            print("\n***************************************************\n")
             print(f"Charging customer '{self.client_info.name}' a total of: {total_price:.2f}")
 
             payment = PaymentHandler(total_price)
-            payment.make_payment(total_price)
+            # payment.make_payment(total_price)
 
-            write_invoice_report(
-                self.client_info.name,
-                self.invoice_items,
-                invoice.discount,
-                total_price
-            )
+            pay_amount = float(input("How much would you like to pay: "))
+            status = payment.make_payment(pay_amount)
 
-            print("[INFO] Payment successful.")
+            if status == "Payment completed":
+
+                write_invoice_report(
+                    self.client_info.name,
+                    self.invoice_items,
+                    invoice.discount,
+                    total_price
+                )
+
+                print("[INFO] Payment successful.")
+            else:
+                print(f"[INFO] Partial payment successful.\n"
+                      f"Amount left {payment.remaining_balance}")
 
         except BillingAppError as error:
             print(f"[ERROR] {error}")
