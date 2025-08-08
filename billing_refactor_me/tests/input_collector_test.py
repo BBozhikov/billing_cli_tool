@@ -85,12 +85,14 @@ class TestInputCollectorItems(unittest.TestCase):
         self.assertEqual(mock_print.call_args_list[0].args[0], expected_result)
 
     @patch('builtins.input')
-    @patch('builtins.print') #CHECK FOR BETTER WAY TO STOP PRINT MSG
-    def test_collect_items_count_wrong_type_input(self, _, mock_input):
+    @patch('builtins.print')
+    def test_collect_items_count_wrong_type_input(self, mock_print, mock_input):
 
         mock_input.return_value = 'ABC'
+        expected_result = "[WARN] Invalid count. Defaulting to 0."
+        mock_input.return_value = 'ABC'
         InputCollector.collect_items_count()
-        self.assertRaises(ValueError)
+        self.assertEqual(mock_print.call_args_list[0].args[0], expected_result)
 
     @patch('builtins.input')
     def test_collect_item_description(self, mock_input):
