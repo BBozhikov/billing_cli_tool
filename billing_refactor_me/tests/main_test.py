@@ -6,8 +6,9 @@ from billing_refactor_me.main import BillingClientApp, BillingAppError
 class TestMain(unittest.TestCase):
 
     @patch('builtins.print')
+    @patch("builtins.input", return_value=100)
     @patch('billing_refactor_me.main.write_invoice_report', side_effect=BillingAppError("Write failed"))
-    def test_run_handles_write_failure(self, _, mock_print):
+    def test_run_handles_write_failure(self, _, mock_input, mock_print):
         with patch('billing_refactor_me.main.InputCollector.get_client_info', return_value=MagicMock(name="Ivan")), \
              patch('billing_refactor_me.main.InputCollector.get_items', return_value=["item1"]), \
              patch('billing_refactor_me.main.InvoiceManager', autospec=True) as MockInvoice:
