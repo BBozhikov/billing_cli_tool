@@ -12,6 +12,8 @@ from billing_refactor_me.billing.payment_handler import PaymentHandler
 from billing_refactor_me.client.input_collector import InputCollector
 from billing_refactor_me.client.report_writer import write_invoice_report
 
+#TODO:
+# Make CLI with arcparce (prilojenie koeto da raboti kato invois sistema, da dobavim client da mahnem klient, da dobavim poruchka koqto da startira main procesa, moje da izberem paiment, i opcq za generirane na invoic report)
 
 class BillingAppError(Exception):
     "Exception for billing client app"
@@ -66,7 +68,7 @@ class BillingClientApp: # pylint: disable=too-few-public-methods
             payment = PaymentHandler(total_price)
             # payment.make_payment(total_price)
 
-            pay_amount = float(input("How much would you like to pay: "))
+            pay_amount = InputCollector.collect_payment_amount()
             status = payment.make_payment(pay_amount)
 
             if status == "Payment completed":

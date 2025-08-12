@@ -10,7 +10,7 @@ ZERO: Final[float] = 0.0
 # Constants
 WARN_INVALID_COUNT = "[WARN] Invalid count. Defaulting to 0."
 WARN_INVALID_PRICE = "[WARN] Invalid price. Skipping item."
-
+WARN_INVALID_PAYMENT = "[WARN] Invalid payment. Defaulting to 0."
 
 class InputCollector:
     """
@@ -95,3 +95,16 @@ class InputCollector:
             item_list.append(temp_item)
 
         return item_list
+
+    @staticmethod
+    def collect_payment_amount():
+        """Collects the amount client wants to pay from input."""
+        try:
+            pay_amount = float(input("How much would you like to pay: "))
+            if pay_amount < 0:
+                print(WARN_INVALID_PAYMENT)
+                pay_amount = 0
+        except ValueError:
+            print(WARN_INVALID_PAYMENT)
+            pay_amount = 0
+        return pay_amount
