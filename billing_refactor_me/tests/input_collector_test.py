@@ -158,6 +158,30 @@ class TestInputCollectorItems(unittest.TestCase):
         actual_result = InputCollector.get_items()
         self.assertEqual(actual_result, expected_result)
 
+class TestInputCollectorAmount(unittest.TestCase):
+
+    @patch('builtins.input')
+    def test_collect_payment_amount_valid_input(self, mock_input):
+        expected_result = 100
+        mock_input.return_value = 100
+        actual_result = InputCollector.collect_payment_amount()
+        self.assertEqual(actual_result, expected_result)
+
+    @patch('builtins.print')
+    @patch('builtins.input')
+    def test_collect_payment_amount_negative_number(self, mock_input, _):
+        expected_result = 0
+        mock_input.return_value = -100
+        actual_result = InputCollector.collect_payment_amount()
+        self.assertEqual(actual_result, expected_result)
+    
+    @patch('builtins.print')
+    @patch('builtins.input')
+    def test_collect_payment_amount_wrong_type(self, mock_input, _):
+        expected_result = 0
+        mock_input.return_value = "WRONG"
+        actual_result = InputCollector.collect_payment_amount()
+        self.assertEqual(actual_result, expected_result)
 
 if __name__ == "__main__":
     unittest.main()
