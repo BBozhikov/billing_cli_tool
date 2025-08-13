@@ -1,0 +1,53 @@
+import sqlite3
+from billing_refactor_me.client.input_collector import InputCollector
+
+DATABASE = 'db/billing.db'
+
+def add_client():
+
+    client_name = InputCollector.get_client_name()
+    client_type = InputCollector.get_client_type()
+    insert_statement = 'INSERT INTO clients(name,discount_type) VALUES(?,?)'
+    with sqlite3.connect(DATABASE) as conn:
+
+        cursor = conn.cursor()
+        cursor.execute(insert_statement, (client_name, client_type,))
+        conn.commit()
+
+def get_clients():
+
+    select_statement = 'SELECT * FROM client'
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        cursor.execute(select_statement)
+        clients = cursor.fetchall()
+    return clients
+
+def add_discount():
+
+    discount_type = InputCollector.get_discount_type()
+    discount_amount = InputCollector.collect_discount_amount()
+    insert_statement = 'INSERT INTO discounts(type,percentage) VALUES(?,?)'
+    with sqlite3.connect(DATABASE) as conn:
+
+        cursor = conn.cursor()
+        cursor.execute(insert_statement, (discount_type, discount_amount,))
+        conn.commit()
+
+def add_items():
+
+    items = InputCollector.get_items()
+    insert_statement = 'INSERT INTO item(description, price) VALUES(?,?)'
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        cursor.executemany(insert_statement, items)
+        conn.commit()
+
+def get_item(item_description):
+
+    select_statement = 'SELECT * FROM item WHERE description=?'
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        cursor.execute(select_statement, (item_description,))
+        item = cursor.fetchone()
+    return item
