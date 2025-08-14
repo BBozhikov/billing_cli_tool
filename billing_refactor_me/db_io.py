@@ -1,4 +1,8 @@
 import sqlite3
+from datetime import datetime
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import sessionmaker
+from db.models import Items, invoice_items, Invoice
 from billing_refactor_me.client.input_collector import InputCollector
 
 DATABASE = 'db/billing.db'
@@ -26,25 +30,14 @@ def add_client(client_name, client_type):
         cursor.execute(insert_statement, (client_name, client_type,))
         conn.commit()
 
-def get_clients():
+def get_client(name):
 
-    select_statement = 'SELECT * FROM client'
+    select_statement = 'SELECT * FROM clients WHERE name=?'
     with sqlite3.connect(DATABASE) as conn:
         cursor = conn.cursor()
-        cursor.execute(select_statement)
-        clients = cursor.fetchall()
-    return clients
-
-def add_discount():
-
-    discount_type = InputCollector.get_discount_type()
-    discount_amount = InputCollector.collect_discount_amount()
-    insert_statement = 'INSERT INTO discounts(type,percentage) VALUES(?,?)'
-    with sqlite3.connect(DATABASE) as conn:
-
-        cursor = conn.cursor()
-        cursor.execute(insert_statement, (discount_type, discount_amount,))
-        conn.commit()
+        cursor.execute(select_statement, (name,))
+        client = cursor.fetchone()
+    return client
 
 def add_items():
 
@@ -55,12 +48,12 @@ def add_items():
         cursor.executemany(insert_statement, items)
         conn.commit()
 
-def get_item(item_description):
+def get_item(item_name):
 
-    select_statement = 'SELECT * FROM item WHERE description=?'
+    select_statement = 'SELECT * FROM item WHERE name=?'
     with sqlite3.connect(DATABASE) as conn:
         cursor = conn.cursor()
-        cursor.execute(select_statement, (item_description,))
+        cursor.execute(select_statement, (item_name,))
         item = cursor.fetchone()
     return item
 
@@ -85,14 +78,68 @@ def get_item_by_id(item_id):
     item = get_one_from_database(select_statement, item_id)
     return item
 
-def get_info_for_invoice(invoice_id):
-    select_statement = 'SELECT clients.name, SUM(invoice_items.quantity), \
-                        SUM(items.price*invoice_items.quantity), discounts.percentage, \
-                        SUM(items.price*invoice_items.quantity)*((100-discounts.percentage)/100) \
-                        FROM clients JOIN invoices on clients.id = invoices.user_id \
-                        JOIN invoice_items on invoices.id = invoice_items.invoice_id \
-                        JOIN items on invoice_items.item_id = items.id \
-                        JOIN discounts on discounts.type = clients.discount_type WHERE invoices.id=?'
-    info = get_one_from_database(select_statement, invoice_id)
-    return info
-    
+
+def create_new_invoice(name):
+
+    insert_statement = 'INSERT INTO invoices(user_id, date) VALUES(?,?)'
+    with sqlite3.connect(DATABASE) as connection:
+        cursor = connection.cursor()
+        client_id = get_client(name)
+        cursor.execute(insert_statement, (client_id[0], datetime.now()))
+        connection.commit()
+        return cursor.lastrowid
+
+def add_to_invoice(item_name, invoice_id):
+    insert_statement = 'INSERT INTO invoice_items(invoice_id, item_id) VALUES(?,?)'
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        fetched_item = get_item(item_name)
+        cursor.execute(insert_statement, (invoice_id, fetched_item[0]))
+        conn.commit()
+
+def purchase_item(invoice_id, item_name, quantity):
+
+    engine = create_engine("sqlite:///db/billing.db")
+    Session = sessionmaker(bind=engine)
+    session = Session()
+
+    # 1. Get the item from DB
+    item = session.query(Items).filter_by(name=item_name).first()
+    if not item:
+        raise ValueError(f"Item '{item_name}' not found in database.")
+
+    # 2. Check that the invoice exists
+    invoice = session.query(Invoice).get(invoice_id)
+    if not invoice:
+        raise ValueError(f"Invoice ID {invoice_id} not found.")
+
+    # 3. Insert into invoice_items table
+    stmt = invoice_items.insert().values(
+        invoice_id=invoice_id,
+        item_id=item.id,
+        quantity=quantity
+    )
+    session.execute(stmt)
+    session.commit()
+
+
+def get_all_items_from_bill(bill_id):
+
+    engine = create_engine("sqlite:///db/billing.db")
+    Session = sessionmaker(bind=engine)
+    session = Session()
+
+    statement = (
+        select(Items.name, Items.price, invoice_items.c.quantity)
+        .join(invoice_items, Items.id == invoice_items.c.item_id)
+        .where(invoice_items.c.invoice_id == bill_id)
+    )
+    items = []
+    for name, price, qty in session.execute(statement):
+        items.append({
+            "name": name,
+            "price": price,
+            "quantity": qty
+        })
+    return items
+

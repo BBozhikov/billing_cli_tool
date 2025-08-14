@@ -49,7 +49,7 @@ class DiscountService:
         self._engine = create_engine("sqlite:///db/billing.db")
 
         with self._engine.connect() as connection:
-            result = connection.execute(text("SELECT type, percantage FROM discounts"))
+            result = connection.execute(text("SELECT type, percentage FROM discounts"))
             self._client_discounts = {row[0]: row[1]/100 for row in result}
 
         # self._client_discounts: Dict[str, float] = { # pylint: disable=attribute-defined-outside-init
