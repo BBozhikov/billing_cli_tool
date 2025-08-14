@@ -70,3 +70,8 @@ def get_invoice_by_id(invoice_id):
     invoice = get_one_from_database(select_statement, invoice_id)
     return invoice
 
+def get_invoice_items_by_id(invoice_id):
+    select_statement = 'SELECT * FROM invoice_items WHERE invoice_id=?'
+    invoice_items = get_all_from_database(select_statement, invoice_id)
+    return invoice_items
+
