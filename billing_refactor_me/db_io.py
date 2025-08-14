@@ -3,10 +3,8 @@ from billing_refactor_me.client.input_collector import InputCollector
 
 DATABASE = 'db/billing.db'
 
-def add_client():
+def add_client(client_name, client_type):
 
-    client_name = InputCollector.get_client_name()
-    client_type = InputCollector.get_client_type()
     insert_statement = 'INSERT INTO clients(name,discount_type) VALUES(?,?)'
     with sqlite3.connect(DATABASE) as conn:
 
