@@ -25,7 +25,7 @@ class TotalsCalculator:
             raise ValueError("Tax rate must be between 0.0 and 1.0.")
         self._tax_rate = tax_rate
 
-    def calculate_gross_total(self, items: List[Dict[str, str | float]]) -> float:
+    def calculate_gross_total(self, items: List) -> float:
         """
         Calculate the gross total by summing item prices.
 
@@ -38,11 +38,11 @@ class TotalsCalculator:
 
         gross_total = 0.0
 
-        item_prices: list[float] = [cast(float, item["price"]) for item in items]
+        item_totals: list[float] = [float(item["price"]) * item["quantity"] for item in items]
         # the casting is made because python considers that the value comming out of
         # the dict might be a str
 
-        gross_total = sum(item_prices)
+        gross_total = sum(item_totals)
         return gross_total
 
     def calculate_net_total(self, gross_total: float) -> float:
