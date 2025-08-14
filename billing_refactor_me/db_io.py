@@ -84,3 +84,15 @@ def get_item_by_id(item_id):
     select_statement = 'SELECT * FROM items WHERE id=?'
     item = get_one_from_database(select_statement, item_id)
     return item
+
+def get_info_for_invoice(invoice_id):
+    select_statement = 'SELECT clients.name, SUM(invoice_items.quantity), \
+                        SUM(items.price*invoice_items.quantity), discounts.percentage, \
+                        SUM(items.price*invoice_items.quantity)*((100-discounts.percentage)/100) \
+                        FROM clients JOIN invoices on clients.id = invoices.user_id \
+                        JOIN invoice_items on invoices.id = invoice_items.invoice_id \
+                        JOIN items on invoice_items.item_id = items.id \
+                        JOIN discounts on discounts.type = clients.discount_type WHERE invoices.id=?'
+    info = get_one_from_database(select_statement, invoice_id)
+    return info
+    
