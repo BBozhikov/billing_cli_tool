@@ -34,6 +34,12 @@ def get_client(name):
     client = get_one_from_database(select_statement, name)
     return client
 
+def get_client_by_id(client_id):
+
+    select_statement = 'SELECT * FROM clients WHERE id=?'
+    client = get_one_from_database(select_statement, client_id)
+    return client
+
 def add_item(name, price):
 
     insert_statement = 'INSERT INTO item(name, price) VALUES(?,?)'
