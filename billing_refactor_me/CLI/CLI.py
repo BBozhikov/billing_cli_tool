@@ -1,17 +1,25 @@
 import argparse
-from billing_refactor_me.CLI import logic
+from billing_refactor_me.CLI.logic import add_client, add_discount
+ 
+parser = argparse.ArgumentParser(description="Billing CLI Tool")
+subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
 
-parser = argparse.ArgumentParser(description="Billing thing.")
+add_client_parser = subparsers.add_parser("add_client", help="Add a new client")
+add_client_parser.add_argument("--name", required=True, help="Name of the client")
+add_client_parser.add_argument("--type", required=True, help="Type of the client(e.g.,VIP, DEFAULT)")
 
-FUNCTION_MAP = {'add_discount' : logic.add_discount,
-                'add_client' : logic.add_client,
-                'bill' : logic.bill,
-                'invoice_report' : logic.invoice_report
-                }
+add_discount_parser = subparsers.add_parser("add_discount", help="Add a discount")
+add_discount_parser.add_argument("--name", required=True, help="Category name")
+add_discount_parser.add_argument("--percentage", required=True, help="Discount percentage")
 
-parser.add_argument('command', choices=FUNCTION_MAP.keys())
+bill_parser = subparsers.add_parser("bill", help="Generate a bill")
+
+
+invoice_report_parser = subparsers.add_parser("invoice_report", help="Generate an invoice report")
 
 args = parser.parse_args()
 
-func = FUNCTION_MAP[args.command]
-func()
+if args.command == "add_client":
+    add_client(args.name, args.type)
+elif args.command == "add_discount":
+    add_discount()
