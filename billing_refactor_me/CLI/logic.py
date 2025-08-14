@@ -1,13 +1,11 @@
-from billing_refactor_me.billing.discount_service import DiscountService
-from billing_refactor_me.client.input_collector import InputCollector
-
+from billing_refactor_me.billing.invoice_manager import InvoiceManager
 from billing_refactor_me import db_io
 
-def add_discount():
-    db_io.add_discount()
+def add_discount(client_type, discount_amount):
+    InvoiceManager.discount_service.add_discount(client_type, discount_amount)
 
-def add_client():
-    db_io.add_client()
+def add_client(client_name, client_type):
+    db_io.add_client(client_name, client_type)
 
 def bill():
     pass
