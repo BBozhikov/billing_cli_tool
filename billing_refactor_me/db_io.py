@@ -80,3 +80,7 @@ def get_client_by_id(client_id):
     client = get_one_from_database(select_statement, client_id)
     return client
 
+def get_item_by_id(item_id):
+    select_statement = 'SELECT * FROM items WHERE id=?'
+    item = get_one_from_database(select_statement, item_id)
+    return item
