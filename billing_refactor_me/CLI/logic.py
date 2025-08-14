@@ -1,8 +1,6 @@
 from billing_refactor_me.billing.invoice_manager import InvoiceManager
 from billing_refactor_me import db_io
 from billing_refactor_me.client.report_writer import write_invoice_report
-from billing_refactor_me.billing.discount_service import DiscountService
-
 
 def add_discount(client_type, discount_amount):
     InvoiceManager.discount_service.add_discount(client_type, discount_amount)
@@ -20,6 +18,18 @@ def purchase():
     pass
 
 def invoice_report(invoice_id):
-    report_info = db_io.get_info_for_invoice(invoice_id)
-    client_name,_,_,discount,final_price = report_info
-    write_invoice_report(client_name, _, discount, final_price)
+
+    invoice = db_io.get_invoice_by_id(invoice_id)
+    client_id = invoice[1]
+    client = db_io.get_client_by_id(client_id)
+    client_name = client[1]
+    items = db_io.get_all_items_from_bill(invoice_id)
+    client_type = client[2]
+    discount = InvoiceManager.discount_service.get_discount(client_type)
+    invoice_manager = InvoiceManager(client_name)
+    invoice_manager.invoice_id = invoice_id
+    total = invoice_manager.calculate_total()
+    write_invoice_report(client_name, items, discount, total)
+
+
+invoice_report(2)
