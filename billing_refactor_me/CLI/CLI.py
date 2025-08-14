@@ -1,5 +1,6 @@
 import argparse
-from billing_refactor_me.CLI.logic import add_client, add_discount, write_invoice_report
+from billing_refactor_me.CLI.logic import add_client, add_discount, write_invoice_report, billing_start
+
  
 parser = argparse.ArgumentParser(description="Billing CLI Tool")
 subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
@@ -13,6 +14,12 @@ add_discount_parser.add_argument("--name", required=True, help="Category name")
 add_discount_parser.add_argument("--percentage", required=True, help="Discount percentage")
 
 bill_parser = subparsers.add_parser("bill", help="Generate a bill")
+bill_parser.add_argument("--name", required=True, help="Client name")
+bill_parser.add_argument(
+    "--items", 
+    required=True, 
+    help="Items list comma-separated"
+)
 
 invoice_report_parser = subparsers.add_parser("invoice_report", help="Generate an invoice report")
 invoice_report_parser.add_argument("--id", required=True, help="invoice id")
@@ -25,3 +32,6 @@ elif args.command == "add_discount":
     add_discount(args.name, args.percentage)
 elif args.command == "invoice_report":
     write_invoice_report(args.id)
+elif args.command == "bill":
+    item_str = args.items
+    billing_start(args.name, item_str)
