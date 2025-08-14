@@ -64,3 +64,9 @@ def get_item(item_description):
         item = cursor.fetchone()
     return item
 
+def get_invoice_by_id(invoice_id):
+
+    select_statement = 'SELECT * FROM invoices WHERE id=?'
+    invoice = get_one_from_database(select_statement, invoice_id)
+    return invoice
+
