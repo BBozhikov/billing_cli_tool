@@ -3,6 +3,20 @@ from billing_refactor_me.client.input_collector import InputCollector
 
 DATABASE = 'db/billing.db'
 
+def get_all_from_database(select_statement, *values):
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        cursor.execute(select_statement, values)
+        value = cursor.fetchall()
+    return value
+
+def get_one_from_database(select_statement, *values):
+    with sqlite3.connect(DATABASE) as conn:
+        cursor = conn.cursor()
+        cursor.execute(select_statement, values)
+        value = cursor.fetchone()
+    return value
+
 def add_client(client_name, client_type):
 
     insert_statement = 'INSERT INTO clients(name,discount_type) VALUES(?,?)'
@@ -49,3 +63,4 @@ def get_item(item_description):
         cursor.execute(select_statement, (item_description,))
         item = cursor.fetchone()
     return item
+
