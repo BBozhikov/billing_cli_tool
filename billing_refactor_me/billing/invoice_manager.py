@@ -8,6 +8,7 @@ from billing_refactor_me.client.client_info import Client
 from billing_refactor_me.billing.finalizer import InvoiceFinalizer
 from billing_refactor_me.billing.totals import TotalsCalculator
 from billing_refactor_me.billing.discount_service import DiscountService
+from billing_refactor_me.db_io import get_all_items_from_bill, get_client, create_new_invoice
 
 DEFAULT_DISCOUNT: float = 0.05
 
@@ -22,7 +23,7 @@ class InvoiceManager(InvoiceFinalizer):
     discount_service = DiscountService(DEFAULT_DISCOUNT) # shared across all instances - singleton
 
 
-    def __init__(self, client: Client, items: List[Dict[str, str | float]], tax_rate: float = 0.2):
+    def __init__(self, client_name, tax_rate: float = 0.2):
         """
         Initializes the InvoiceManager with client info, item list, and tax rate.
 
@@ -31,15 +32,15 @@ class InvoiceManager(InvoiceFinalizer):
             items (List[Dict[str, float]]): A list of items with their prices.
             tax_rate (float, optional): The tax rate to apply. Defaults to 0.2.
         """
-
-        self._client = client
-        self._items = items
+        self.invoice_id = create_new_invoice(client_name)
+        self._client = client_name
+        self._items = []
         super().__init__()
         self._total_calc = TotalsCalculator(tax_rate)
         self._discount = DEFAULT_DISCOUNT
 
     @property
-    def items(self) -> List[Dict[str, str | float]]:
+    def items(self) -> List:
         """
         Returns a copy of the invoice items.
 
@@ -68,6 +69,9 @@ class InvoiceManager(InvoiceFinalizer):
         """
         self._discount = value
 
+    def checkout_products(self):
+        self._items = get_all_items_from_bill(self.invoice_id)
+
     def calculate_total(self) -> float:
         """
         Calculates the total amount after applying discount and tax.
@@ -75,6 +79,8 @@ class InvoiceManager(InvoiceFinalizer):
         Returns:
             float: The final invoice total.
         """
+        self.checkout_products()
+        self.apply_discount()
         subtotal = self._total_calc.calculate_gross_total(self.items)
         subtotal_after_discount = subtotal * (1 - self.discount)
         return self._total_calc.calculate_net_total(subtotal_after_discount)
@@ -83,7 +89,8 @@ class InvoiceManager(InvoiceFinalizer):
         """
         Applies a discount based on the client's type using DiscountService.
         """
-        new_discount = self.discount_service.get_discount(self._client.client_type)
+        client = get_client(self._client)
+        new_discount = self.discount_service.get_discount(client[2])
 
         self._discount = new_discount
 
