@@ -22,4 +22,4 @@ args = parser.parse_args()
 if args.command == "add_client":
     add_client(args.name, args.type)
 elif args.command == "add_discount":
-    add_discount()
+    add_discount(args.name, args.percentage)
