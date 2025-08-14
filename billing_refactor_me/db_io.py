@@ -67,13 +67,6 @@ def create_new_invoice(name):
         connection.commit()
         return cursor.lastrowid
 
-def add_to_invoice(item_name, invoice_id):
-
-    insert_statement = 'INSERT INTO invoice_items(invoice_id, item_id) VALUES(?,?)'
-    item = get_item(item_name)
-    item_id =item[0]
-    insert_into_database(insert_statement, invoice_id, item_id)
-
 def purchase_item(invoice_id, item_name, quantity):
 
     item = get_item(item_name)
