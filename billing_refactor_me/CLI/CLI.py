@@ -1,37 +1,39 @@
 import argparse
 from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_report, billing_start
 
- 
-parser = argparse.ArgumentParser(description="Billing CLI Tool")
-subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
+def main():
+    parser = argparse.ArgumentParser(description="Billing CLI Tool")
+    subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
+    add_client_parser = subparsers.add_parser("add_client", help="Add a new client")
+    add_client_parser.add_argument("--name", required=True, help="Name of the client")
+    add_client_parser.add_argument("--type", required=True, help="Type of the client(e.g.,VIP, DEFAULT)")
 
-add_client_parser = subparsers.add_parser("add_client", help="Add a new client")
-add_client_parser.add_argument("--name", required=True, help="Name of the client")
-add_client_parser.add_argument("--type", required=True, help="Type of the client(e.g.,VIP, DEFAULT)")
+    add_discount_parser = subparsers.add_parser("add_discount", help="Add a discount")
+    add_discount_parser.add_argument("--name", required=True, help="Category name")
+    add_discount_parser.add_argument("--percentage", required=True, help="Discount percentage")
 
-add_discount_parser = subparsers.add_parser("add_discount", help="Add a discount")
-add_discount_parser.add_argument("--name", required=True, help="Category name")
-add_discount_parser.add_argument("--percentage", required=True, help="Discount percentage")
+    bill_parser = subparsers.add_parser("bill", help="Generate a bill")
+    bill_parser.add_argument("--name", required=True, help="Client name")
+    bill_parser.add_argument(
+        "--items", 
+        required=True, 
+        help="Items list comma-separated"
+    )
 
-bill_parser = subparsers.add_parser("bill", help="Generate a bill")
-bill_parser.add_argument("--name", required=True, help="Client name")
-bill_parser.add_argument(
-    "--items", 
-    required=True, 
-    help="Items list comma-separated"
-)
+    invoice_report_parser = subparsers.add_parser("invoice_report", help="Generate an invoice report")
+    invoice_report_parser.add_argument("--id", required=True, help="invoice id")
 
-invoice_report_parser = subparsers.add_parser("invoice_report", help="Generate an invoice report")
-invoice_report_parser.add_argument("--id", required=True, help="invoice id")
+    args = parser.parse_args()
 
-args = parser.parse_args()
+    if args.command == "add_client":
+        add_client(args.name, args.type)
+    elif args.command == "add_discount":
+        add_discount(args.name, args.percentage)
+    elif args.command == "invoice_report":
+        invoice_report(args.id)
+    elif args.command == "bill":
+        item_str = args.items
+        billing_start(args.name, item_str)
 
-if args.command == "add_client":
-    add_client(args.name, args.type)
-elif args.command == "add_discount":
-    add_discount(args.name, args.percentage)
-elif args.command == "invoice_report":
-    invoice_report(args.id)
-elif args.command == "bill":
-    item_str = args.items
-    billing_start(args.name, item_str)
+if __name__ == "__main__":
+    main()
