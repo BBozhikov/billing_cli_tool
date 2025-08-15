@@ -4,7 +4,6 @@ from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_repo
 def main():
     parser = argparse.ArgumentParser(description="Billing CLI Tool")
     subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
-
     add_client_parser = subparsers.add_parser("add_client", help="Add a new client")
     add_client_parser.add_argument("--name", required=True, help="Name of the client")
     add_client_parser.add_argument("--type", required=True, help="Type of the client(e.g.,VIP, DEFAULT)")
