@@ -1,5 +1,5 @@
 import argparse
-from billing_refactor_me.CLI.logic import add_client, add_discount, write_invoice_report, billing_start
+from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_report, billing_start
 
  
 parser = argparse.ArgumentParser(description="Billing CLI Tool")
@@ -31,7 +31,7 @@ if args.command == "add_client":
 elif args.command == "add_discount":
     add_discount(args.name, args.percentage)
 elif args.command == "invoice_report":
-    write_invoice_report(args.id)
+    invoice_report(args.id)
 elif args.command == "bill":
     item_str = args.items
     billing_start(args.name, item_str)

@@ -28,8 +28,8 @@ def invoice_report(invoice_id):
     client_name = client[1]
     items = db_io.get_all_items_from_bill(invoice_id)
     client_type = client[2]
-    discount = InvoiceManager.discount_service.get_discount(client_type)
     invoice_manager = InvoiceManager(client_name)
+    discount = invoice_manager.discount_service.get_discount(client_type)
     invoice_manager.invoice_id = invoice_id
     total = invoice_manager.calculate_total()
     write_invoice_report(client_name, items, discount, total)
