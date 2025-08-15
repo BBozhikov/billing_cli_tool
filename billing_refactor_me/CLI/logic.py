@@ -15,10 +15,7 @@ def billing_start(client_name, items_str):
 
     for item in items:
         db_io.purchase_item(invoice_manager.invoice_id, item["name"], item["quantity"])
-    print(invoice_manager.calculate_total())
-
-def purchase():
-    pass
+    print(invoice_manager.generate_invoice_summary())
 
 def invoice_report(invoice_id):
 
