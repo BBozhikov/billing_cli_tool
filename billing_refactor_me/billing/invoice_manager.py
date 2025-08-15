@@ -102,8 +102,10 @@ class InvoiceManager(InvoiceFinalizer):
         Returns:
             List: A formatted invoice summary on multiple lines.
         """
+        self.checkout_products()
+        self.apply_discount()
         summary = [
-            f"Client: {self._client.name}",
+            f"Client: {self._client}",
             f"Items: {self._items}",
             f"Discount: {self._discount * 100:.0f}%",
             f"Total after discount: {self.calculate_total():.2f} without taxes"
