@@ -85,10 +85,10 @@ class DiscountService:
         if not 0.0 <= discount <= 1.0:
             raise ValueError("Discount must be between 0.0 and 1.0")
         self._client_discounts[client_type] = discount
-        with self._engine.connect() as connection:
+        with self._engine.begin() as connection:
             connection.execute(
                 text("INSERT INTO discounts(type, percentage) VALUES (:type, :percentage)"),
-                {"type": client_type, "percentage": discount} # injection vulnerability fix
+                {"type": client_type, "percentage": discount * 100} # injection vulnerability fix
             )
 
     def reset_discounts(self) -> None:

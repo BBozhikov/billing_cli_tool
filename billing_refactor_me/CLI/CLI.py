@@ -28,7 +28,7 @@ def main():
     if args.command == "add_client":
         add_client(args.name, args.type)
     elif args.command == "add_discount":
-        add_discount(args.name, args.percentage)
+        add_discount(args.name, float(args.percentage) / 100)
     elif args.command == "invoice_report":
         invoice_report(args.id)
     elif args.command == "bill":
