@@ -1,10 +1,30 @@
 import unittest
+from unittest.mock import patch, MagicMock
 from billing_refactor_me.billing.discount_service import DiscountService
 
 class TestDiscountService(unittest.TestCase):
 
     def setUp(self):
         DiscountService._reset_singleton()
+        # self.service1 = DiscountService()
+
+        engine_mock = MagicMock()
+        connection_mock = MagicMock()
+
+        connection_mock.execute.return_value = [
+            ("VIP", 20),    # 20% -> 0.2
+            ("LOYAL", 10),  # 10% -> 0.1
+            ("DEFAULT", 5)  # 5%  -> 0.05
+        ]
+
+        engine_mock.connect.return_value.__enter__.return_value = connection_mock
+        patcher = patch(
+            "billing_refactor_me.billing.discount_service.create_engine",
+            return_value=engine_mock
+        )
+        self.addCleanup(patcher.stop)
+        self.mock_create_engine = patcher.start()
+
         self.service1 = DiscountService()
 
     def test_singleton(self):
