@@ -31,6 +31,9 @@ def invoice_report(invoice_id):
     total = invoice_manager.calculate_total()
     write_invoice_report(client_name, items, discount, total)
 
+def add_item(name, price):
+    db_io.add_item(name, price)
+
 def parse_items(items_str):
     items = []
     for entry in items_str.split(","):

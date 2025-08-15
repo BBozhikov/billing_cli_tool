@@ -1,5 +1,5 @@
 import argparse
-from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_report, billing_start
+from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_report, billing_start, add_item
 
 def main():
     parser = argparse.ArgumentParser(description="Billing CLI Tool")
@@ -23,6 +23,10 @@ def main():
     invoice_report_parser = subparsers.add_parser("invoice_report", help="Generate an invoice report")
     invoice_report_parser.add_argument("--id", required=True, help="invoice id")
 
+    add_item_parser = subparsers.add_parser("add_item", help="Adds a new item to the database")
+    add_item_parser.add_argument("--name", required=True, help="Product name")
+    add_item_parser.add_argument("--price", required=True, help="Price for a single item")
+
     args = parser.parse_args()
 
     if args.command == "add_client":
@@ -34,6 +38,8 @@ def main():
     elif args.command == "bill":
         item_str = args.items
         billing_start(args.name, item_str)
+    elif args.command == "add_item":
+        add_item(args.name, args.price)
 
 if __name__ == "__main__":
     main()
