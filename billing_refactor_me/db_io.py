@@ -42,7 +42,7 @@ def get_client_by_id(client_id):
 
 def add_item(name, price):
 
-    insert_statement = 'INSERT INTO item(name, price) VALUES(?,?)'
+    insert_statement = 'INSERT INTO items(name, price) VALUES(?,?)'
     insert_into_database(insert_statement, name, price)
 
 def get_item(item_name):
