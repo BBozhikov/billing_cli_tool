@@ -10,7 +10,7 @@ class TotalsCalculator:
     Calculates gross and net totals from item prices and tax rate.
     """
 
-    def __init__(self, tax_rate: float):
+    def __init__(self, tax_rate: float = 0.2):
         """
         Initialize with a tax rate between 0.0 and 1.0.
 

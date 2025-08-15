@@ -9,6 +9,7 @@ records to the CSV file after successful transactions.
 import csv
 from pathlib import Path
 from typing import List, Dict
+from billing_refactor_me.billing.totals import TotalsCalculator
 
 # Constants
 REPORT_DIR = Path("report")
@@ -17,7 +18,7 @@ CSV_FILE = REPORT_DIR / "invoices.csv"
 
 def write_invoice_report(
     client_name: str,
-    items: List[Dict[str, float]],
+    items,
     discount: float,
     total_after_discount: float
 ) -> None:
@@ -47,7 +48,8 @@ def write_invoice_report(
                     "Total After Discount"
                 ])
 
-            total_before_discount = sum(item["price"] for item in items)
+            calc = TotalsCalculator()
+            total_before_discount = calc.calculate_gross_total(items)
             writer.writerow([
                 client_name,
                 len(items),
