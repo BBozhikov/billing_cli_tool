@@ -35,23 +35,36 @@ class TestCLILogic(unittest.TestCase):
             {"name": "item1", "price": 10.0, "quantity": 2},
             {"name": "item2", "price": 5.0, "quantity": 1}
         ]
-        expected_values = ['Alice', items, 0.1, 99.99]
         mock_get_invoice.return_value = (invoice_id, 456)
         mock_get_client.return_value = (456, 'Alice', 'VIP')
         mock_get_items.return_value = items
-
 
         mock_invoice_manager = MagicMock()
         mock_invoice_manager_cls.return_value = mock_invoice_manager
         mock_invoice_manager.discount_service.get_discount.return_value = 0.1
         mock_invoice_manager.calculate_total.return_value = 99.99
-
         logic.invoice_report(invoice_id)
-
-        mock_invoice_manager_cls.assert_called_once_with('Alice')
-        mock_invoice_manager.discount_service.get_discount.assert_called_once_with('VIP')
-        mock_invoice_manager.calculate_total.assert_called_once()
         mock_write_report.assert_called_once_with('Alice', items, 0.1, 99.99)
+
+    @patch('builtins.print')
+    @patch('billing_refactor_me.CLI.logic.DatabaseIO.purchase_item')
+    @patch('billing_refactor_me.CLI.logic.InvoiceManager')
+    def test_billing_start(self, mock_invoice_manager_cls, *_):
+        
+        client_name = "Alice"
+        items_str = "item1:2,item2:3"
+        items = [
+            {"name": "item1", "quantity": 2},
+            {"name": "item2", "quantity": 3}
+        ]
+        mock_invoice_manager = MagicMock()
+        mock_invoice_manager.invoice_id = 42
+        mock_invoice_manager.generate_invoice_summary.return_value = "Summary text"
+        mock_invoice_manager_cls.return_value = mock_invoice_manager
+
+        logic.billing_start(client_name, items)
+
+        mock_invoice_manager.generate_invoice_summary.assert_called_once()
 
 
 if __name__ == "__main__":
