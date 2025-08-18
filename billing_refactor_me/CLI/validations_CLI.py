@@ -2,11 +2,20 @@ import argparse
 from typing import List, Dict
 from billing_refactor_me.db_io import DatabaseIO
 
-def uppercase_type(value: str) -> str:
-    if len(value) > 10:
+def uppercase_type(discount_type: str) -> str:
+    discount_type = str(discount_type)
+    if len(discount_type) > 10: # in case a single number is the discount type
         raise argparse.ArgumentTypeError("Client type cant be longer than 10 characters")
-    val = value.upper()
-    return val
+    discount_type = discount_type.upper()
+    return discount_type
+
+def valid_discount_check(discount_type: str) -> str:
+    discount_type = discount_type.upper()
+    all_types = DatabaseIO.get_all_discount_types()
+
+    if discount_type not in all_types:
+        raise argparse.ArgumentTypeError("No such discount type in the database")
+    return discount_type
 
 def valid_name_check(name: str) -> str:
     clients_list = DatabaseIO.get_all_clients()

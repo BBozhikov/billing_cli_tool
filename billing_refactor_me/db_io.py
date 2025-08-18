@@ -129,3 +129,11 @@ class DatabaseIO():
         items = DatabaseIO.get_all_from_database(select_statement)
         items_list = [item for (item,) in items]
         return items_list
+
+    @staticmethod
+    def get_all_discount_types():
+
+        select_statement = "SELECT type FROM discounts"
+        discounts = DatabaseIO.get_all_from_database(select_statement)
+        discount_list = [discount for (discount,) in discounts]
+        return discount_list
