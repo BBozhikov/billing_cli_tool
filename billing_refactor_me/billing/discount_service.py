@@ -10,6 +10,7 @@ the _init_instance but pylint doesn't like it, but that is the way for singleton
 
 from typing import Dict, Self
 from sqlalchemy import create_engine, text
+from billing_refactor_me.db_io import DatabaseIO
 
 
 class DiscountService:
@@ -46,11 +47,13 @@ class DiscountService:
         self._initial_default = default_discount # pylint: disable=attribute-defined-outside-init
         self._default_discount = default_discount # pylint: disable=attribute-defined-outside-init
 
-        self._engine = create_engine("sqlite:///db/billing.db")
+        # self._engine = create_engine("sqlite:///db/billing.db")
 
-        with self._engine.connect() as connection:
-            result = connection.execute(text("SELECT type, percentage FROM discounts"))
-            self._client_discounts = {row[0]: row[1]/100 for row in result}
+        # with self._engine.connect() as connection:
+        #     result = connection.execute(text("SELECT type, percentage FROM discounts"))
+        #     self._client_discounts = {row[0]: row[1]/100 for row in result}
+
+        self._client_discounts = DatabaseIO.get_discounts_information()
 
         # self._client_discounts: Dict[str, float] = { # pylint: disable=attribute-defined-outside-init
         #     "VIP": 0.2,
@@ -85,11 +88,12 @@ class DiscountService:
         if not 0.0 <= discount <= 1.0:
             raise ValueError("Discount must be between 0.0 and 1.0")
         self._client_discounts[client_type] = discount
-        with self._engine.begin() as connection:
-            connection.execute(
-                text("INSERT INTO discounts(type, percentage) VALUES (:type, :percentage)"),
-                {"type": client_type, "percentage": discount * 100} # injection vulnerability fix
-            )
+        # with self._engine.begin() as connection:
+        #     connection.execute(
+        #         text("INSERT INTO discounts(type, percentage) VALUES (:type, :percentage)"),
+        #         {"type": client_type, "percentage": discount * 100} # injection vulnerability fix
+        #     )
+        DatabaseIO.insert_discount_into_database(client_type, discount * 100)
 
     def reset_discounts(self) -> None:
         """

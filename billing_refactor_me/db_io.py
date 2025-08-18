@@ -137,3 +137,16 @@ class DatabaseIO():
         discounts = DatabaseIO.get_all_from_database(select_statement)
         discount_list = [discount for (discount,) in discounts]
         return discount_list
+    
+    @staticmethod
+    def get_discounts_information():
+        select_statement = "SELECT type, percentage FROM discounts"
+        result = DatabaseIO.get_all_from_database(select_statement)
+        client_discount = {row[0]: row[1]/100 for row in result}
+
+        return client_discount
+    
+    @staticmethod
+    def insert_discount_into_database(client_type, percentage):
+        insert_statement = "INSERT INTO discounts(type, percentage) VALUES(?,?)"
+        DatabaseIO.insert_into_database(insert_statement, client_type, percentage)
