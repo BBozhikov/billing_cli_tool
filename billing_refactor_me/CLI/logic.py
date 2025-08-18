@@ -8,10 +8,9 @@ def add_discount(client_type, discount_amount):
 def add_client(client_name, client_type):
     DatabaseIO.add_client(client_name, client_type)
 
-def billing_start(client_name, items_str):
+def billing_start(client_name, items):
 
     invoice_manager = InvoiceManager(client_name)
-    items = parse_items(items_str)
 
     for item in items:
         DatabaseIO.purchase_item(invoice_manager.invoice_id, item["name"], item["quantity"])
@@ -33,10 +32,3 @@ def invoice_report(invoice_id):
 
 def add_item(name, price):
     DatabaseIO.add_item(name, price)
-
-def parse_items(items_str):
-    items = []
-    for entry in items_str.split(","):
-        name, qty = entry.split(":")
-        items.append({"name": name.strip(), "quantity": int(qty)})
-    return items
