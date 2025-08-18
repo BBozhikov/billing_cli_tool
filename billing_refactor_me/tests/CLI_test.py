@@ -15,9 +15,9 @@ class TestBillingCLI(unittest.TestCase):
     @patch('billing_refactor_me.CLI.CLI.add_discount')
     @patch('argparse.ArgumentParser.parse_args')
     def test_add_discount(self, mock_parse_args, mock_add_discount):
-        mock_parse_args.return_value = argparse.Namespace(command="add_discount", name="Gosho", percentage="100")
+        mock_parse_args.return_value = argparse.Namespace(command="add_discount", name="Gosho", percentage=10)
         CLI.main()
-        mock_add_discount.assert_called_once_with("Gosho", "100")
+        mock_add_discount.assert_called_once_with("Gosho", 0.1)
     
     @patch('billing_refactor_me.CLI.CLI.invoice_report')
     @patch('argparse.ArgumentParser.parse_args')
