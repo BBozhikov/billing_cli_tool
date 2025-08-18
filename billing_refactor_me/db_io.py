@@ -48,12 +48,20 @@ class DatabaseIO():
         select_statement = 'SELECT * FROM clients WHERE id=?'
         client = DatabaseIO.get_one_from_database(select_statement, client_id)
         return client
+    
+    @staticmethod
+    def get_all_clients():
+
+        select_statement = "SELECT name FROM clients"
+        clients = DatabaseIO.get_all_from_database(select_statement)
+        client_list = [client for (client,) in clients]
+        return client_list
 
     @staticmethod
-    def add_item(name, price):
+    def add_item(name: str, price):
 
         insert_statement = 'INSERT INTO items(name, price) VALUES(?,?)'
-        DatabaseIO.insert_into_database(insert_statement, name, price)
+        DatabaseIO.insert_into_database(insert_statement, name.title(), price)
 
     @staticmethod
     def get_item(item_name):
@@ -68,13 +76,6 @@ class DatabaseIO():
         select_statement = 'SELECT * FROM invoices WHERE id=?'
         invoice = DatabaseIO.get_one_from_database(select_statement, invoice_id)
         return invoice
-
-    @staticmethod
-    def get_invoice_items_by_id(invoice_id):
-
-        select_statement = 'SELECT * FROM invoice_items WHERE invoice_id=?'
-        invoice_items = DatabaseIO.get_all_from_database(select_statement, invoice_id)
-        return invoice_items
 
     @staticmethod
     def create_new_invoice(name):
@@ -120,3 +121,11 @@ class DatabaseIO():
                 "quantity": qty
             })
         return items_dicts
+    
+    @staticmethod
+    def get_all_items_available():
+
+        select_statement = "SELECT name FROM items"
+        items = DatabaseIO.get_all_from_database(select_statement)
+        items_list = [item for (item,) in items]
+        return items_list
