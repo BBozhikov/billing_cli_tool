@@ -8,7 +8,7 @@ from billing_refactor_me.client.client_info import Client
 from billing_refactor_me.billing.finalizer import InvoiceFinalizer
 from billing_refactor_me.billing.totals import TotalsCalculator
 from billing_refactor_me.billing.discount_service import DiscountService
-from billing_refactor_me.db_io import get_all_items_from_bill, get_client, create_new_invoice
+from billing_refactor_me.db_io import DatabaseIO
 
 DEFAULT_DISCOUNT: float = 0.05
 
@@ -32,7 +32,7 @@ class InvoiceManager(InvoiceFinalizer):
             items (List[Dict[str, float]]): A list of items with their prices.
             tax_rate (float, optional): The tax rate to apply. Defaults to 0.2.
         """
-        self.invoice_id = create_new_invoice(client_name)
+        self.invoice_id = DatabaseIO.create_new_invoice(client_name)
         self._client = client_name
         self._items = []
         super().__init__()
@@ -70,7 +70,7 @@ class InvoiceManager(InvoiceFinalizer):
         self._discount = value
 
     def checkout_products(self):
-        self._items = get_all_items_from_bill(self.invoice_id)
+        self._items = DatabaseIO.get_all_items_from_bill(self.invoice_id)
 
     def calculate_total(self) -> float:
         """
@@ -89,7 +89,7 @@ class InvoiceManager(InvoiceFinalizer):
         """
         Applies a discount based on the client's type using DiscountService.
         """
-        client = get_client(self._client)
+        client = DatabaseIO.get_client(self._client)
         new_discount = self.discount_service.get_discount(client[2])
 
         self._discount = new_discount
