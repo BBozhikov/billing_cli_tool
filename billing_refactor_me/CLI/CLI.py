@@ -1,6 +1,6 @@
 import argparse
 from billing_refactor_me.CLI.logic import add_client, add_discount, invoice_report, billing_start, add_item
-from billing_refactor_me.CLI.validations_CLI import uppercase_type, valid_percantage_range, valid_name_check, valid_price, validate_item
+from billing_refactor_me.CLI.validations_CLI import uppercase_type, valid_percantage_range, valid_name_check, valid_price, validate_item, valid_discount_check
 
 def main():
     parser = argparse.ArgumentParser(description="Billing CLI Tool")
@@ -8,7 +8,7 @@ def main():
     
     add_client_parser = subparsers.add_parser("add_client", help="Add a new client")
     add_client_parser.add_argument("--name", required=True, type=str, help="Name of the client")
-    add_client_parser.add_argument("--type", required=True, type=uppercase_type, help="Type of the client(e.g.,VIP, DEFAULT)")
+    add_client_parser.add_argument("--type", required=True, type=valid_discount_check, help="Type of the client(e.g.,VIP, DEFAULT)")
 
     add_discount_parser = subparsers.add_parser("add_discount", help="Add a discount")
     add_discount_parser.add_argument("--name", required=True, type=uppercase_type, help="Category name")
