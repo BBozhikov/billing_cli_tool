@@ -1,10 +1,8 @@
 """
-Module for managing invoice operations such as applying discounts,
-calculating totals, and generating invoice summaries.
+Manages invoices: applies discounts, calculates totals, and generates summaries.
 """
 
-from typing import List, Dict
-from billing_refactor_me.client.client_info import Client
+from typing import List
 from billing_refactor_me.billing.finalizer import InvoiceFinalizer
 from billing_refactor_me.billing.totals import TotalsCalculator
 from billing_refactor_me.billing.discount_service import DiscountService
@@ -25,10 +23,10 @@ class InvoiceManager(InvoiceFinalizer):
 
     def __init__(self, client_name, tax_rate: float = 0.2):
         """
-        Initializes the InvoiceManager with client info, item list, and tax rate.
+        Initializes the InvoiceManager with client name, item list, and tax rate.
 
         Args:
-            client (Client): The client for whom the invoice is generated.
+            client_name (str): The client for whom the invoice is generated.
             items (List[Dict[str, float]]): A list of items with their prices.
             tax_rate (float, optional): The tax rate to apply. Defaults to 0.2.
         """
@@ -42,7 +40,7 @@ class InvoiceManager(InvoiceFinalizer):
     @property
     def items(self) -> List:
         """
-        Returns a copy of the invoice items.
+        Returns a copy of current invoice items.
 
         Returns:
             List[Dict[str, float]]: A list of item-price dictionaries.
@@ -70,6 +68,9 @@ class InvoiceManager(InvoiceFinalizer):
         self._discount = value
 
     def checkout_products(self):
+        """
+        Loads all invoice items from the database.
+        """
         self._items = DatabaseIO.get_all_items_from_bill(self.invoice_id)
 
     def calculate_total(self) -> float:
@@ -87,7 +88,7 @@ class InvoiceManager(InvoiceFinalizer):
 
     def apply_discount(self) -> None:
         """
-        Applies a discount based on the client's type using DiscountService.
+        Applies a discount based on the client's type.
         """
         client = DatabaseIO.get_client(self._client)
         new_discount = self.discount_service.get_discount(client[2])
