@@ -1,8 +1,6 @@
 import unittest
 from unittest.mock import patch, MagicMock
 from billing_refactor_me.CLI import logic
-from billing_refactor_me.db_io import DatabaseIO
-from billing_refactor_me.client.report_writer import write_invoice_report
 
 class TestCLILogic(unittest.TestCase):
 
@@ -52,7 +50,6 @@ class TestCLILogic(unittest.TestCase):
     def test_billing_start(self, mock_invoice_manager_cls, *_):
         
         client_name = "Alice"
-        items_str = "item1:2,item2:3"
         items = [
             {"name": "item1", "quantity": 2},
             {"name": "item2", "quantity": 3}
