@@ -104,51 +104,51 @@ class TestCLIvalidation(unittest.TestCase):
     def test_valid_percentage_range_str_over_lower_limit(self):
 
         expected_result = 0
-        actual_result=validations_CLI.valid_percantage_range("0")
+        actual_result=validations_CLI.valid_percentage_range("0")
         self.assertEqual(expected_result,actual_result)
     
     def test_valid_percentage_range_str_under_lower_limit(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
-            validations_CLI.valid_percantage_range("-1")
+            validations_CLI.valid_percentage_range("-1")
 
     def test_valid_percentage_range_str_under_upper_limit(self):
 
         expected_result = 100
-        actual_result=validations_CLI.valid_percantage_range("100")
+        actual_result=validations_CLI.valid_percentage_range("100")
         self.assertEqual(expected_result,actual_result)
     
     def test_valid_percentage_range_str_over_upper_limit(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
-            validations_CLI.valid_percantage_range("101")
+            validations_CLI.valid_percentage_range("101")
     
     def test_valid_percentage_range_str_wrong_type(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
-            validations_CLI.valid_percantage_range("20a")
+            validations_CLI.valid_percentage_range("20a")
 
     def test_valid_percentage_range_int_over_lower_limit(self):
 
         expected_result = 0
-        actual_result=validations_CLI.valid_percantage_range(0)
+        actual_result=validations_CLI.valid_percentage_range(0)
         self.assertEqual(expected_result,actual_result)
     
     def test_valid_percentage_range_int_under_lower_limit(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
-            validations_CLI.valid_percantage_range(-1)
+            validations_CLI.valid_percentage_range(-1)
 
     def test_valid_percentage_range_int_under_upper_limit(self):
 
         expected_result = 100
-        actual_result=validations_CLI.valid_percantage_range(100)
+        actual_result=validations_CLI.valid_percentage_range(100)
         self.assertEqual(expected_result,actual_result)
     
     def test_valid_percentage_range_int_over_upper_limit(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
-            validations_CLI.valid_percantage_range(101)
+            validations_CLI.valid_percentage_range(101)
 
     @patch('billing_refactor_me.db_io.DatabaseIO.get_all_items_available')
     def test_valid_item_name_check_not_valid_str(self, mock_get_items):
