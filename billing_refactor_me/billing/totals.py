@@ -1,24 +1,23 @@
 """
-TotalsCalculator module to compute gross and net totals with tax handling.
+Module for calculating gross and net totals, with tax handling.
 """
-from typing import List, Dict
-from typing import cast
+from typing import List
 
 
 class TotalsCalculator:
     """
-    Calculates gross and net totals from item prices and tax rate.
+    Computes gross and net totals from item data using a configurable tax rate.
     """
 
     def __init__(self, tax_rate: float = 0.2):
         """
-        Initialize with a tax rate between 0.0 and 1.0.
+        Initializes the calculator with a tax rate.
 
         Args:
-            tax_rate (float): Tax rate as a decimal fraction.
+            tax_rate (float): Tax rate as a decimal between 0.0 and 1.0.
 
         Raises:
-            ValueError: If tax_rate is outside the range [0.0, 1.0].
+            ValueError: If tax_rate is not within the valid range.
         """
 
         if not 0.0 <= tax_rate <= 1.0:
@@ -27,19 +26,19 @@ class TotalsCalculator:
 
     def calculate_gross_total(self, items: List) -> float:
         """
-        Calculate the gross total by summing item prices.
+        Calculates the gross total from a list of items.
 
         Args:
-            items (list of dict): Each item should have a 'price' key with float value.
+            items (List[dict]): Each item must have 'price' (float or str) and 'quantity' (int).
 
         Returns:
-            float: Sum of item prices.
+            float: Total price before tax.
         """
 
         gross_total = 0.0
 
         item_totals: list[float] = [float(item["price"]) * item["quantity"] for item in items]
-        # the casting is made because python considers that the value comming out of
+        # the casting is made because python considers that the value coming out of
         # the dict might be a str
 
         gross_total = sum(item_totals)
@@ -47,13 +46,13 @@ class TotalsCalculator:
 
     def calculate_net_total(self, gross_total: float) -> float:
         """
-        Calculate the net total by subtracting tax from gross total.
+        Calculates the net total after subtracting tax from the gross total.
 
         Args:
-            gross_total (float): The gross amount before tax.
+            gross_total (float): Total before tax.
 
         Returns:
-            float: Net total after applying tax.
+            float: Total after tax is deducted.
         """
 
         tax = gross_total * self._tax_rate
