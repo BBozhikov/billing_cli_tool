@@ -1,5 +1,5 @@
 import unittest
-from billing_refactor_me.billing.finalizer import InvoiceFinalizer
+from billing.finalizer import InvoiceFinalizer
 
 class TestFinalizeer(unittest.TestCase):
 

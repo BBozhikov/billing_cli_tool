@@ -9,7 +9,7 @@ records to the CSV file after successful transactions.
 import csv
 from pathlib import Path
 from typing import List, Dict
-from billing_refactor_me.billing.totals import TotalsCalculator
+from billing.totals import TotalsCalculator
 
 # Constants
 REPORT_DIR = Path("report")

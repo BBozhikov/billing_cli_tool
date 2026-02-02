@@ -4,9 +4,9 @@ Business logic layer for billing operations.
 Includes functions to manage clients, discounts, invoices, and items,
 as well as to generate invoice reports.
 """
-from billing_refactor_me.billing.invoice_manager import InvoiceManager
-from billing_refactor_me.db_io import DatabaseIO
-from billing_refactor_me.client.report_writer import write_invoice_report
+from billing.invoice_manager import InvoiceManager
+from db_io import DatabaseIO
+from client.report_writer import write_invoice_report
 
 def add_discount(client_type, discount_amount):
     """

@@ -10,7 +10,7 @@ the _init_instance but pylint doesn't like it, but that is the way for singleton
 """
 
 from typing import Self
-from billing_refactor_me.db_io import DatabaseIO
+from db_io import DatabaseIO
 
 
 class DiscountService:

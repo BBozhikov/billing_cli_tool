@@ -1,32 +1,32 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from billing_refactor_me.CLI import logic
+from CLI import logic
 
 class TestCLILogic(unittest.TestCase):
 
-    @patch('billing_refactor_me.CLI.logic.InvoiceManager')
+    @patch('CLI.logic.InvoiceManager')
     def test_add_discount(self, mock_invoice_manager_cls):
 
         logic.add_discount('VIP', 15)
         mock_invoice_manager_cls.discount_service.add_discount.assert_called_once_with('VIP', 15)
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.add_client')
+    @patch('db_io.DatabaseIO.add_client')
     def test_add_client(self, mock_db_io_add_client):
 
         logic.add_client('Gosho', 'VIP')
         mock_db_io_add_client.assert_called_once_with('Gosho', 'VIP')
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.add_item')
+    @patch('db_io.DatabaseIO.add_item')
     def test_add_item(self, mock_db_io_add_item):
 
         logic.add_item('Item', 100)
         mock_db_io_add_item.assert_called_once_with('Item', 100)
 
-    @patch('billing_refactor_me.CLI.logic.write_invoice_report')
-    @patch('billing_refactor_me.CLI.logic.InvoiceManager')
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_items_from_bill')
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_client_by_id')
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_invoice_by_id')
+    @patch('CLI.logic.write_invoice_report')
+    @patch('CLI.logic.InvoiceManager')
+    @patch('db_io.DatabaseIO.get_all_items_from_bill')
+    @patch('db_io.DatabaseIO.get_client_by_id')
+    @patch('db_io.DatabaseIO.get_invoice_by_id')
     def test_invoice_report(self, mock_get_invoice, mock_get_client, mock_get_items, mock_invoice_manager_cls, mock_write_report):
         invoice_id = 123
         items = [
@@ -45,8 +45,8 @@ class TestCLILogic(unittest.TestCase):
         mock_write_report.assert_called_once_with('Alice', items, 0.1, 99.99)
 
     @patch('builtins.print')
-    @patch('billing_refactor_me.CLI.logic.DatabaseIO.purchase_item')
-    @patch('billing_refactor_me.CLI.logic.InvoiceManager')
+    @patch('CLI.logic.DatabaseIO.purchase_item')
+    @patch('CLI.logic.InvoiceManager')
     def test_billing_start(self, mock_invoice_manager_cls, *_):
         
         client_name = "Alice"

@@ -1,7 +1,7 @@
 import unittest
 import argparse
 from unittest.mock import patch
-from billing_refactor_me.CLI import validations_CLI
+from CLI import validations_CLI
 
 
 
@@ -30,7 +30,7 @@ class TestCLIvalidation(unittest.TestCase):
         actual_result=validations_CLI.uppercase_type(3)
         self.assertEqual(expected_result,actual_result)
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_discount_types')
+    @patch('db_io.DatabaseIO.get_all_discount_types')
     def test_valid_discount_check_valid_str(self, mock_get_discounts):
          
         mock_get_discounts.return_value = ["VIP"]
@@ -38,7 +38,7 @@ class TestCLIvalidation(unittest.TestCase):
         actual_result=validations_CLI.valid_discount_check("VIP")
         self.assertEqual(expected_result,actual_result)
     
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_clients')
+    @patch('db_io.DatabaseIO.get_all_clients')
     def test_valid_discount_check_not_valid_str(self, mock_get_clients):
 
         mock_get_clients.return_value = ["VIP"]
@@ -52,7 +52,7 @@ class TestCLIvalidation(unittest.TestCase):
     #     with self.assertRaises(argparse.ArgumentTypeError):
     #         result=validations_CLI.valid_discount_check(3)
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_clients')
+    @patch('db_io.DatabaseIO.get_all_clients')
     def test_valid_name_check_valid_str(self, mock_get_clients):
 
         mock_get_clients.return_value = ["Ivan"]
@@ -60,7 +60,7 @@ class TestCLIvalidation(unittest.TestCase):
         actual_result=validations_CLI.valid_name_check("Ivan")
         self.assertEqual(expected_result,actual_result)
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_clients')
+    @patch('db_io.DatabaseIO.get_all_clients')
     def test_valid_name_check_not_valid_str(self, mock_get_clients):
 
         mock_get_clients.return_value = ["Ivan"]
@@ -85,7 +85,7 @@ class TestCLIvalidation(unittest.TestCase):
         with self.assertRaises(argparse.ArgumentTypeError):
             validations_CLI.valid_price("20a")
 
-    def test_valid_price_str_not_valid(self):
+    def test_valid_price_str_not_valid_negative(self):
 
         with self.assertRaises(argparse.ArgumentTypeError):
             validations_CLI.valid_price("-20")
@@ -150,7 +150,7 @@ class TestCLIvalidation(unittest.TestCase):
         with self.assertRaises(argparse.ArgumentTypeError):
             validations_CLI.valid_percentage_range(101)
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_items_available')
+    @patch('db_io.DatabaseIO.get_all_items_available')
     def test_valid_item_name_check_not_valid_str(self, mock_get_items):
 
         mock_get_items.return_value = ["Item"]
@@ -162,7 +162,7 @@ class TestCLIvalidation(unittest.TestCase):
         with self.assertRaises(argparse.ArgumentTypeError):
             validations_CLI.validate_item_quantity([{"name":"notitem","quantity":-1}])
 
-    @patch('billing_refactor_me.db_io.DatabaseIO.get_all_items_available')
+    @patch('db_io.DatabaseIO.get_all_items_available')
     def test_validate_item_valid_input(self, mock_get_items):
 
         mock_get_items.return_value = ["Item"]

@@ -1,3 +1,5 @@
+# no longer used
+
 import unittest
 from unittest.mock import patch, MagicMock
 from billing_refactor_me.main import BillingClientApp, BillingAppError

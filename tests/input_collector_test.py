@@ -1,8 +1,8 @@
 import unittest
 from unittest import mock
 from unittest.mock import patch
-from billing_refactor_me.client.input_collector import InputCollector
-from billing_refactor_me.client.client_info import Client
+from client.input_collector import InputCollector
+from client.client_info import Client
 
 
 class TestInputCollectorClient(unittest.TestCase):
@@ -55,8 +55,8 @@ class TestInputCollectorClient(unittest.TestCase):
         actual_result = InputCollector.collect_client_type()
         self.assertEqual(actual_result, expected_result)
 
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_client_type')
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_client_name')
+    @patch('client.input_collector.InputCollector.collect_client_type')
+    @patch('client.input_collector.InputCollector.collect_client_name')
     def test_get_client_info(self, mock_client_name, mock_client_type):
         
         expected_result = Client("Ivan", 'VIP')
@@ -110,8 +110,8 @@ class TestInputCollectorItems(unittest.TestCase):
         actual_result = InputCollector.collect_item_price(1)
         self.assertEqual(actual_result, expected_result)
 
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_item_description')
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_item_price')
+    @patch('client.input_collector.InputCollector.collect_item_description')
+    @patch('client.input_collector.InputCollector.collect_item_price')
     def test_get_item_info(self, mock_item_price, mock_item_description):
         
         expected_result = {"description":"Item1","price":100}
@@ -137,8 +137,8 @@ class TestInputCollectorItems(unittest.TestCase):
         result = InputCollector.is_item_price_valid(-1.0)
         self.assertFalse(result)
 
-    @patch('billing_refactor_me.client.input_collector.InputCollector.get_item_info')
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_items_count')
+    @patch('client.input_collector.InputCollector.get_item_info')
+    @patch('client.input_collector.InputCollector.collect_items_count')
     def test_get_items_correct_input(self, mock_collect_items_count, mock_get_item_info):
 
         expected_result = [{"description":"item1","price":100.0}]
@@ -148,8 +148,8 @@ class TestInputCollectorItems(unittest.TestCase):
         self.assertEqual(actual_result, expected_result)
     
     @patch('builtins.print') #CHECK FOR BETTER WAY TO STOP PRINT MSG
-    @patch('billing_refactor_me.client.input_collector.InputCollector.get_item_info')
-    @patch('billing_refactor_me.client.input_collector.InputCollector.collect_items_count')
+    @patch('client.input_collector.InputCollector.get_item_info')
+    @patch('client.input_collector.InputCollector.collect_items_count')
     def test_get_items_wrong_price(self, mock_collect_items_count, mock_get_item_info, _):
 
         expected_result = []

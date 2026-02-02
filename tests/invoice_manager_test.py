@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
-from billing_refactor_me.billing.invoice_manager import InvoiceManager
-from billing_refactor_me.billing.finalizer import InvoiceFinalizer
-from billing_refactor_me.client.client_info import Client
+from billing.invoice_manager import InvoiceManager
+from billing.finalizer import InvoiceFinalizer
+from client.client_info import Client
 
 class TestInvoiceManager(unittest.TestCase):
 
@@ -11,15 +11,15 @@ class TestInvoiceManager(unittest.TestCase):
         # self.items = [{'description': 'item1', 'price': 100.0, 'quantity': 1}, {'description': 'item2', 'price': 200.0, 'quanity': 1}]
 
         # patcher_get_all_items = patch(
-        #     "billing_refactor_me.billing.invoice_manager.get_all_items_from_bill",
+        #     "billing.invoice_manager.get_all_items_from_bill",
         #     return_value=[{'description': 'item1', 'price': 100.0, 'quantity': 1}, {'description': 'item2', 'price': 200.0, 'quantity': 1}]
         # )
         # patcher_create_new_invoice = patch(
-        #     "billing_refactor_me.billing.invoice_manager.create_new_invoice",
+        #     "billing.invoice_manager.create_new_invoice",
         #     return_value="" # no need to have a return valuie because the function where it is being used is alredy mocked
         # )
         # patcher_apply_discount = patch(
-        #     "billing_refactor_me.billing.invoice_manager.InvoiceManager.apply_discount",
+        #     "billing.invoice_manager.InvoiceManager.apply_discount",
         #     return_value=0.05
         # )
 
@@ -31,7 +31,7 @@ class TestInvoiceManager(unittest.TestCase):
         # self.addCleanup(patcher_create_new_invoice.stop)
         # self.addCleanup(patcher_apply_discount.stop)
 
-        patcher = patch("billing_refactor_me.billing.invoice_manager.DatabaseIO")
+        patcher = patch("billing.invoice_manager.DatabaseIO")
         self.MockDatabaseIO = patcher.start()
         self.addCleanup(patcher.stop)
 

@@ -6,7 +6,7 @@ expected formats and values stored in the database.
 """
 import argparse
 from typing import List, Dict
-from billing_refactor_me.db_io import DatabaseIO
+from db_io import DatabaseIO
 
 def uppercase_type(discount_type: str) -> str:
     """

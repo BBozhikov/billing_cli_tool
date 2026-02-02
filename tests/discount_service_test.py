@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from billing_refactor_me.billing.discount_service import DiscountService
+from billing.discount_service import DiscountService
 
 class TestDiscountService(unittest.TestCase):
 
@@ -25,7 +25,7 @@ class TestDiscountService(unittest.TestCase):
         # self.addCleanup(patcher.stop)
         # self.mock_create_engine = patcher.start()
 
-        patcher = patch("billing_refactor_me.billing.discount_service.DatabaseIO")
+        patcher = patch("billing.discount_service.DatabaseIO")
         self.MockDatabaseIO = patcher.start()
         self.addCleanup(patcher.stop)
 

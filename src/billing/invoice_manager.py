@@ -3,10 +3,10 @@ Manages invoices: applies discounts, calculates totals, and generates summaries.
 """
 
 from typing import List
-from billing_refactor_me.billing.finalizer import InvoiceFinalizer
-from billing_refactor_me.billing.totals import TotalsCalculator
-from billing_refactor_me.billing.discount_service import DiscountService
-from billing_refactor_me.db_io import DatabaseIO
+from billing.finalizer import InvoiceFinalizer
+from billing.totals import TotalsCalculator
+from billing.discount_service import DiscountService
+from db_io import DatabaseIO
 
 DEFAULT_DISCOUNT: float = 0.05
 

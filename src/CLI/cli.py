@@ -5,8 +5,8 @@ Supports adding clients, discounts, and items, generating bills,
 and printing invoice reports.
 """
 import argparse
-from billing_refactor_me.CLI import logic
-from billing_refactor_me.CLI import validations_CLI as valid
+from CLI import logic
+from CLI import validations_CLI as valid
 
 def main():
     """

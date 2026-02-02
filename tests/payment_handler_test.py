@@ -1,5 +1,5 @@
 import unittest
-from billing_refactor_me.billing.payment_handler import PaymentHandler
+from billing.payment_handler import PaymentHandler
 
 class TestPaymentHandler(unittest.TestCase):
 

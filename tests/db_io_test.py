@@ -2,8 +2,8 @@ import os
 import unittest
 import sqlite3
 from unittest.mock import patch
-from billing_refactor_me import db_io
-from billing_refactor_me.db_io import DatabaseIO
+import db_io
+from db_io import DatabaseIO
 
 class TestDatabaseIOIntegration(unittest.TestCase):
     
@@ -11,7 +11,7 @@ class TestDatabaseIOIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # point DatabaseIO to a dummy db file
-        cls.DATABASE_PATH = "billing_refactor_me/tests/dummy/dummy_test.db"
+        cls.DATABASE_PATH = "tests/dummy/dummy_test.db"
         db_io.DATABASE = cls.DATABASE_PATH
 
         # atexit.register(lambda: os.path.exists(cls.DATABASE_PATH) and os.remove(cls.DATABASE_PATH))
@@ -125,7 +125,7 @@ class TestDatabaseIOIntegration(unittest.TestCase):
 
         invoice_id = DatabaseIO.create_new_invoice("Alice")
 
-        with patch("billing_refactor_me.db_io.DatabaseIO.insert_into_database") as mock_insert:
+        with patch("db_io.DatabaseIO.insert_into_database") as mock_insert:
 
             DatabaseIO.purchase_item(invoice_id, "Mouse", 3)
 

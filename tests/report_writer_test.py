@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch, mock_open, MagicMock
-from billing_refactor_me.client.report_writer import write_invoice_report
+from client.report_writer import write_invoice_report
 
 
 class TestWriteInvoiceReport(unittest.TestCase):
@@ -16,8 +16,8 @@ class TestWriteInvoiceReport(unittest.TestCase):
 
     @patch("pathlib.Path.mkdir")
     @patch("pathlib.Path.exists", return_value=False)
-    @patch("billing_refactor_me.client.report_writer.open", new_callable=mock_open)
-    @patch("billing_refactor_me.client.report_writer.csv.writer")
+    @patch("client.report_writer.open", new_callable=mock_open)
+    @patch("client.report_writer.csv.writer")
     def test_writes_header_and_data_row_when_file_does_not_exist(self, mock_csv_writer, *_):
         
         expected_result = [["Client", "Items Count", "Total Before Discount", "Discount (%)", "Total After Discount"],
@@ -35,8 +35,8 @@ class TestWriteInvoiceReport(unittest.TestCase):
 
     @patch("pathlib.Path.mkdir")
     @patch("pathlib.Path.exists", return_value=True)
-    @patch("billing_refactor_me.client.report_writer.open", new_callable=mock_open)
-    @patch("billing_refactor_me.client.report_writer.csv.writer")
+    @patch("client.report_writer.open", new_callable=mock_open)
+    @patch("client.report_writer.csv.writer")
     def test_writes_only_data_when_file_exists(self, mock_csv_writer, *_):
         
         expected_result = [["Alice", 2, "40.00", "10", "27.00"]]
