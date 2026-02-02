@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-billing = "CLI.CLI:main"
+billing = "CLI.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
