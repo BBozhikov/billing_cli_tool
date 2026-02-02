@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "billing-cli-tool"
+version = "0.1.0"
+description = "Command-line billing tool using SQLite with SQLAlchemy"
+requires-python = ">=3.10"
+
+# Only third-party libraries go here (not stdlib modules like csv, argparse)
+dependencies = [
+    "SQLAlchemy>=2.0",
+]
+
+[project.scripts]
+billing = "CLI.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

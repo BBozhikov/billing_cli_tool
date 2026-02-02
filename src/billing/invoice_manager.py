@@ -1,13 +1,12 @@
 """
-Module for managing invoice operations such as applying discounts,
-calculating totals, and generating invoice summaries.
+Manages invoices: applies discounts, calculates totals, and generates summaries.
 """
 
-from typing import List, Dict
-from billing_refactor_me.client.client_info import Client
-from billing_refactor_me.billing.finalizer import InvoiceFinalizer
-from billing_refactor_me.billing.totals import TotalsCalculator
-from billing_refactor_me.billing.discount_service import DiscountService
+from typing import List
+from billing.finalizer import InvoiceFinalizer
+from billing.totals import TotalsCalculator
+from billing.discount_service import DiscountService
+from db_io import DatabaseIO
 
 DEFAULT_DISCOUNT: float = 0.05
 
@@ -22,26 +21,26 @@ class InvoiceManager(InvoiceFinalizer):
     discount_service = DiscountService(DEFAULT_DISCOUNT) # shared across all instances - singleton
 
 
-    def __init__(self, client: Client, items: List[Dict[str, str | float]], tax_rate: float = 0.2):
+    def __init__(self, client_name, tax_rate: float = 0.2):
         """
-        Initializes the InvoiceManager with client info, item list, and tax rate.
+        Initializes the InvoiceManager with client name, item list, and tax rate.
 
         Args:
-            client (Client): The client for whom the invoice is generated.
+            client_name (str): The client for whom the invoice is generated.
             items (List[Dict[str, float]]): A list of items with their prices.
             tax_rate (float, optional): The tax rate to apply. Defaults to 0.2.
         """
-
-        self._client = client
-        self._items = items
+        self.invoice_id = DatabaseIO.create_new_invoice(client_name)
+        self._client = client_name
+        self._items = []
         super().__init__()
         self._total_calc = TotalsCalculator(tax_rate)
         self._discount = DEFAULT_DISCOUNT
 
     @property
-    def items(self) -> List[Dict[str, str | float]]:
+    def items(self) -> List:
         """
-        Returns a copy of the invoice items.
+        Returns a copy of current invoice items.
 
         Returns:
             List[Dict[str, float]]: A list of item-price dictionaries.
@@ -68,6 +67,12 @@ class InvoiceManager(InvoiceFinalizer):
         """
         self._discount = value
 
+    def checkout_products(self):
+        """
+        Loads all invoice items from the database.
+        """
+        self._items = DatabaseIO.get_all_items_from_bill(self.invoice_id)
+
     def calculate_total(self) -> float:
         """
         Calculates the total amount after applying discount and tax.
@@ -75,15 +80,18 @@ class InvoiceManager(InvoiceFinalizer):
         Returns:
             float: The final invoice total.
         """
+        self.checkout_products()
+        self.apply_discount()
         subtotal = self._total_calc.calculate_gross_total(self.items)
         subtotal_after_discount = subtotal * (1 - self.discount)
         return self._total_calc.calculate_net_total(subtotal_after_discount)
 
     def apply_discount(self) -> None:
         """
-        Applies a discount based on the client's type using DiscountService.
+        Applies a discount based on the client's type.
         """
-        new_discount = self.discount_service.get_discount(self._client.client_type)
+        client = DatabaseIO.get_client(self._client)
+        new_discount = self.discount_service.get_discount(client[2])
 
         self._discount = new_discount
 
@@ -95,8 +103,10 @@ class InvoiceManager(InvoiceFinalizer):
         Returns:
             List: A formatted invoice summary on multiple lines.
         """
+        self.checkout_products()
+        self.apply_discount()
         summary = [
-            f"Client: {self._client.name}",
+            f"Client: {self._client}",
             f"Items: {self._items}",
             f"Discount: {self._discount * 100:.0f}%",
             f"Total after discount: {self.calculate_total():.2f} without taxes"

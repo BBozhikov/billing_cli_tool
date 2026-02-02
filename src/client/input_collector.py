@@ -2,7 +2,7 @@
 Handles user input collection and validation for client billing data.
 """
 from typing import List, Dict, Final
-from billing_refactor_me.client.client_info import Client
+from client.client_info import Client
 
 # Constants
 ZERO: Final[float] = 0.0

@@ -24,7 +24,6 @@ wheels/
 installed.cfg
 *.egg
 MANIFEST
-pyproject.toml
 .cache
 stubs
 .pylintignore
@@ -134,7 +133,7 @@ env.bak/
 venv.bak/
 .vscode
 .coverage
-pyproject.toml
+
 
 # Spyder project settings
 spyderproject

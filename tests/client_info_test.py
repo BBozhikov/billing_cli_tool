@@ -1,5 +1,5 @@
 import unittest
-from billing_refactor_me.client.client_info import Client
+from client.client_info import Client
 
 
 class TestCLient(unittest.TestCase):

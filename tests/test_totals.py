@@ -1,5 +1,5 @@
 import unittest
-from billing_refactor_me.billing.totals import TotalsCalculator
+from billing.totals import TotalsCalculator
 
 class TestTotalsCalclulator(unittest.TestCase):
 

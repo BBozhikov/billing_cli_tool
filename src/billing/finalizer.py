@@ -1,8 +1,6 @@
 """
-Module for handling invoice finalization status.
-Provides functionality to manage the state of an invoice
-(e.g., valid or cancelled).
-Made to be inherited by InvoiceManager class.
+Handles invoice status (valid or cancelled).
+Designed to be extended by the InvoiceManager class.
 """
 
 # Constants
@@ -34,7 +32,7 @@ class InvoiceFinalizer:
         return self._status
 
     @status.setter
-    def status(self, value) -> None:
+    def status(self, value: str) -> None:
         """
         Returns the current status of the invoice.
 
